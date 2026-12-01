@@ -1296,6 +1296,93 @@
       ],
       "status": "new",
       "createdAt": "2026-11-30T06:20:30.556573Z"
+    },
+    {
+      "id": "pinecone-single-writer-database-cutover",
+      "title": "Give each record one authoritative writer during a live database cutover",
+      "summary": "Pinecone moved metadata from Postgres to FoundationDB using different cutover rules for rebuildable manifests and authoritative namespace mappings. Walk through how WAL positions kept the manifest backfill from overwriting newer data, and why moving authoritative mappings required briefly blocking writes to one index at a time.",
+      "tags": [
+        "distributed-systems",
+        "database-migrations",
+        "consistency",
+        "foundationdb"
+      ],
+      "score": 9,
+      "sources": [
+        "https://www.pinecone.io/blog/postgres-to-foundationdb/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-01T06:24:05.814249Z"
+    },
+    {
+      "id": "phoenix-dynamodb-streams-shard-lineage",
+      "title": "DynamoDB Streams compatibility reaches all the way down to HBase region splits",
+      "summary": "Phoenix Adapters reconstructs DynamoDB Streams cursors from timestamps and offsets, then disables HBase region merges to preserve DynamoDB’s split-only shard model. Use an interrupted consumer and a region split to show why API compatibility tests need to cover checkpoint recovery and shard lineage alongside response schemas.",
+      "tags": [
+        "change-data-capture",
+        "distributed-systems",
+        "api-design",
+        "hbase",
+        "dynamodb"
+      ],
+      "score": 9,
+      "sources": [
+        "https://dzone.com/articles/dynamodb-streams-phoenix-compatibility"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-01T06:24:05.814410Z"
+    },
+    {
+      "id": "secure-boot-immutability-across-reset",
+      "title": "Which parts of a secure boot chain stay locked across reset?",
+      "summary": "Daniel Mangum’s November 30 write-up traces how mask ROM, one-time-programmable settings, and runtime write protection establish trust at different boot stages. Follow an MCUboot update through provisioning, reset, and slot selection to show why a hardware review needs to track when each protection takes effect and how long it lasts.",
+      "tags": [
+        "secure-boot",
+        "embedded-systems",
+        "firmware",
+        "hardware-security"
+      ],
+      "score": 8,
+      "sources": [
+        "https://danielmangum.com/posts/how-immutable-rot/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-01T06:24:05.814521Z"
+    },
+    {
+      "id": "roc-platforms-control-effects",
+      "title": "Roc makes filesystem and network access a platform decision",
+      "summary": "Roc’s first numbered release gives a concrete example of a language where the chosen platform defines which effects an application can request. Use a command-line tool to trace that boundary from Roc code to its native host, then examine what changes for dependency review, testing, and portability across hosts.",
+      "tags": [
+        "programming-languages",
+        "language-design",
+        "software-architecture",
+        "roc"
+      ],
+      "score": 8,
+      "sources": [
+        "https://rtfeldman.com/roc-0.1.0",
+        "https://www.roc-lang.org/docs/main/langref/platforms/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-01T06:24:05.814605Z"
+    },
+    {
+      "id": "scheduled-job-output-freshness",
+      "title": "Alert on stale output when a scheduled job is the only writer",
+      "summary": "Mattias Geniar’s November 30 write-up starts with an expired credential that silently stopped an ad-budget job while surrounding services stayed healthy. Use that incident to design a freshness objective for scheduled work, covering when to emit a success heartbeat, how much lateness to tolerate, and how to distinguish a missed run from a failed check-in.",
+      "tags": [
+        "observability",
+        "reliability",
+        "job-scheduling",
+        "service-level-objectives"
+      ],
+      "score": 7,
+      "sources": [
+        "https://dzone.com/articles/monitoring-scheduled-jobs"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-01T06:24:05.816437Z"
     }
   ]
 }
