@@ -1383,6 +1383,76 @@
       ],
       "status": "new",
       "createdAt": "2026-12-01T06:24:05.816437Z"
+    },
+    {
+      "id": "postgres-replica-read-wal-barrier",
+      "title": "Give Postgres replica reads a WAL position and a deadline",
+      "summary": "Percona’s December 1 write-up shows how PostgreSQL 19’s WAIT FOR LSN can enforce read-your-writes on an asynchronous replica. Follow a write through commit, WAL replay, and the next read. Show how to budget the wait, route to the primary when the replica falls behind, and handle a promotion that changes the WAL timeline. Explain where replay visibility and durable WAL flush give different guarantees.",
+      "tags": [
+        "postgresql",
+        "replication",
+        "consistency",
+        "distributed-systems"
+      ],
+      "score": 9,
+      "sources": [
+        "https://www.percona.com/blog/stop-fighting-synchronous-replication-meet-wait-for-lsn-part-1/",
+        "https://www.postgresql.org/docs/19/sql-wait.html"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-02T06:24:57.224520Z"
+    },
+    {
+      "id": "atproto-space-access-boundary",
+      "title": "AT Protocol Spaces makes the whole group the unit of access",
+      "summary": "The December 1 Spaces beta adds permissioned sharing to AT Protocol while members’ data remains on their own servers. Follow a group photo album across two apps and multiple hosts to show how membership governs access, what an authorized app can read, and which product requirements would warrant a separate space.",
+      "tags": [
+        "federation",
+        "authorization",
+        "protocol-design",
+        "distributed-systems"
+      ],
+      "score": 8,
+      "sources": [
+        "https://atproto.com/blog/the-spaces-public-beta-is-now-live",
+        "https://atproto.com/specs/space"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-02T06:24:57.224826Z"
+    },
+    {
+      "id": "python-type-inference-predicate-composition",
+      "title": "What type should Python infer when two predicates constrain the same input?",
+      "summary": "Astral’s December 1 ty 1.0 release shows four Python type checkers disagreeing on a helper that combines two predicates. Trace how ty infers that an input must both have a length and yield integers, why a list qualifies while an iterator fails, and how to use small conformance cases like this when changing a codebase’s type checker.",
+      "tags": [
+        "python",
+        "type-systems",
+        "static-analysis",
+        "developer-tools"
+      ],
+      "score": 8,
+      "sources": [
+        "https://astral.sh/blog/ty-1.0"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-02T06:24:57.224911Z"
+    },
+    {
+      "id": "mutation-testing-assertion-gaps",
+      "title": "Use surviving mutants to find what full branch coverage missed",
+      "summary": "A December 1 worked example gives an Awk expense splitter full branch coverage, yet seven of 21 deliberately modified versions still pass its tests. Follow one surviving mutation to a missing assertion and show how the new test catches a different bug in the same behavior. Extend the method to a mixed-language CI pipeline where a targeted batch of mutations can fit within a fixed test budget.",
+      "tags": [
+        "mutation-testing",
+        "software-testing",
+        "correctness",
+        "ci-cd"
+      ],
+      "score": 7,
+      "sources": [
+        "https://entropicthoughts.com/killed-any-mutants-recently"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-02T06:24:57.224997Z"
     }
   ]
 }
