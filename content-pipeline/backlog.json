@@ -1453,6 +1453,98 @@
       ],
       "status": "new",
       "createdAt": "2026-12-02T06:24:57.224997Z"
+    },
+    {
+      "id": "cranelift-arm-baseline-wide-atomics",
+      "title": "How Cranelift implements 128-bit atomics on baseline Arm",
+      "summary": "Aelin Reidel’s December 2 write-up explains how missing AArch64 atomics kept Cranelift from building the Rust standard library without patches. Trace a 128-bit fetch-add through paired exclusive loads and stores, including the retry when another core writes first. Then examine how the backend preserves sequential consistency across loads, stores, and read-modify-write operations without assuming newer Arm extensions.",
+      "tags": [
+        "compilers",
+        "concurrency",
+        "memory-models",
+        "aarch64",
+        "rust"
+      ],
+      "score": 9,
+      "sources": [
+        "https://trifectatech.org/blog/implementing-128-bit-atomics-in-cranelift/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-03T06:17:33.157152Z"
+    },
+    {
+      "id": "aurora-tenant-level-recovery-boundary",
+      "title": "Make the tenant the unit of database recovery",
+      "summary": "Aurora PostgreSQL’s December 2 data groups preview gives tenants in a shared cluster independent restore and encryption controls. Walk through recovering one customer after an accidental deletion while other tenants keep taking writes. Use the recovery exercise to show how shared tables, cross-tenant references, and application routing affect whether a tenant can actually be recovered on its own.",
+      "tags": [
+        "postgresql",
+        "multi-tenancy",
+        "disaster-recovery",
+        "database-design",
+        "aws"
+      ],
+      "score": 9,
+      "sources": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-aurora-data-groups/",
+        "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-data-groups-endpoints.html"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-03T06:17:33.157399Z"
+    },
+    {
+      "id": "verus-lean-bitset-invariants",
+      "title": "Where should a bitset’s invariants live?",
+      "summary": "Will Crichton’s December 2 case study implements the same verified bitset in Verus and Lean. Follow one subset check to see why unused padding bits must stay zero, then compare how Rust method contracts and Lean’s length-indexed representation carry that obligation through mutation. The example makes it possible to weigh proof maintenance against representation choices such as unboxed storage.",
+      "tags": [
+        "formal-verification",
+        "data-structures",
+        "type-systems",
+        "rust",
+        "lean"
+      ],
+      "score": 8,
+      "sources": [
+        "https://willcrichton.net/notes/verus-lean-bitset/",
+        "https://github.com/willcrichton/verified-bitset"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-03T06:17:33.157508Z"
+    },
+    {
+      "id": "duckdb-scales-query-shuffle-crossover",
+      "title": "When does an analytical query earn its network shuffle?",
+      "summary": "DuckDB Scales brings distributed execution to DuckDB through the Athena preview announced December 1. Use a selective Parquet scan and a skewed high-cardinality join to show why the crossover depends on bytes read, intermediate rows shuffled, and spill. Frame the article as a benchmark design that tests when adding workers helps each query shape.",
+      "tags": [
+        "duckdb",
+        "query-engines",
+        "distributed-systems",
+        "analytics",
+        "performance"
+      ],
+      "score": 8,
+      "sources": [
+        "https://duckdb.org/2026/12/01/duckdb-scales",
+        "https://ducklabs.com/news/2026/12/01/duckdb-scales"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-03T06:17:33.157603Z"
+    },
+    {
+      "id": "peer-programming-session-scoped-streams",
+      "title": "Give remote collaborators one local service at a time",
+      "summary": "A December 2 write-up on peer programming shows how Shell With Me combines a short pairing code with Magic Wormhole and Fowl to share a terminal over an encrypted channel. Follow one named stream from the guest’s local port to the host’s service, then examine what changes when the same session carries a second tool. Focus on binding scope, service authorization, and cleanup when the session ends.",
+      "tags": [
+        "peer-to-peer",
+        "networking",
+        "developer-tools",
+        "authorization"
+      ],
+      "score": 7,
+      "sources": [
+        "https://meejah.ca/blog/peer-programming"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-03T06:17:33.157680Z"
     }
   ]
 }
