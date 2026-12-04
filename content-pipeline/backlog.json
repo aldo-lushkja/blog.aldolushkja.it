@@ -1545,6 +1545,76 @@
       ],
       "status": "new",
       "createdAt": "2026-12-03T06:17:33.157680Z"
+    },
+    {
+      "id": "http2-flow-control-bulk-transfer",
+      "title": "Why adding HTTP/2 streams did nothing for a terabyte upload",
+      "summary": "Databricks’ December 2 write-up traces a roughly 15 MB/s upload ceiling to a shared HTTP/2 connection-level flow-control window. Use the bandwidth-delay product to predict when that window caps throughput, then design a benchmark that varies stream count, connection count, and window size independently. Databricks’ 1.56 TB upload fell from about 30 hours to 32 minutes after changes that included parallel connections and larger transfer chunks.",
+      "tags": [
+        "networking",
+        "http2",
+        "performance",
+        "artifact-registries"
+      ],
+      "score": 9,
+      "sources": [
+        "https://www.databricks.com/blog/how-we-ship-terabyte-llm-models-50x-faster"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-04T06:20:27.522493Z"
+    },
+    {
+      "id": "immutable-store-runtime-symbol-resolution",
+      "title": "What a dynamic loader can skip when libraries are immutable",
+      "summary": "Farid Zakaria’s December 3 write-up shows how storeld uses fixed function offsets inside immutable Nix libraries to reduce startup fixups to one base pointer per library. Walk an ELF call through conventional symbol resolution and the prototype’s library-relative addressing, then examine what that assumption buys in startup time and copy-on-write page faults.",
+      "tags": [
+        "systems-programming",
+        "dynamic-linking",
+        "elf",
+        "nix",
+        "performance"
+      ],
+      "score": 9,
+      "sources": [
+        "https://fzakaria.com/2026/12/03/stop-linking-by-symbol"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-04T06:20:27.522750Z"
+    },
+    {
+      "id": "delta-column-sidecar-backfill",
+      "title": "Backfill one column without rewriting the other 999",
+      "summary": "Databricks’ December 3 beta stores updated column values in sidecar files and assembles the table at read time. Its 50 GB benchmark cut a backfill from 15 minutes to 88 seconds. Follow the write and subsequent scan, then measure when extra file reads and eventual compaction outweigh the reduction in bytes rewritten.",
+      "tags": [
+        "columnar-storage",
+        "delta-lake",
+        "data-engineering",
+        "write-amplification"
+      ],
+      "score": 8,
+      "sources": [
+        "https://www.databricks.com/blog/efficient-column-updates-add-and-update-columns-10x-faster"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-04T06:20:27.522852Z"
+    },
+    {
+      "id": "c2pa-edge-signatures-cache-lifetime",
+      "title": "An image CDN’s cache lifetime can outlast its signature",
+      "summary": "Google Cloud’s December 2 release records edge transformations in C2PA manifests and re-signs each derivative. Follow a signed image through a resize and a cache hit after the signing certificate expires. Because the edge signatures omit a trusted timestamp, the case shows how cache lifetime, certificate rotation, and independent validation become one operational contract.",
+      "tags": [
+        "cdn",
+        "content-provenance",
+        "cryptography",
+        "caching"
+      ],
+      "score": 8,
+      "sources": [
+        "https://docs.cloud.google.com/cdn/docs/release-notes",
+        "https://docs.cloud.google.com/cdn/docs/image-opt-use-cases"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-04T06:20:27.522951Z"
     }
   ]
 }
