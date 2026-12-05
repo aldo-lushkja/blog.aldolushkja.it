@@ -1615,6 +1615,94 @@
       ],
       "status": "new",
       "createdAt": "2026-12-04T06:20:27.522951Z"
+    },
+    {
+      "id": "container-restore-destination-policy",
+      "title": "A container checkpoint carries privileges across the restore boundary",
+      "summary": "CRI-O’s December 4 write-up explains why the project withdrew support for restoring individual containers. A checkpoint carries execution state, including credentials, Linux capabilities, and seccomp state. Follow a restore through the runtime to show why verifying who created the checkpoint and enforcing the destination’s security policy are separate requirements. Use the proposed Pod-level restore API to examine where each check belongs.",
+      "tags": [
+        "kubernetes",
+        "container-runtimes",
+        "checkpoint-restore",
+        "authorization"
+      ],
+      "score": 9,
+      "sources": [
+        "https://www.cncf.io/blog/2026/12/04/cri-o-ended-support-for-container-level-restore/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-05T06:19:33.617696Z"
+    },
+    {
+      "id": "vector-index-compression-candidate-recall",
+      "title": "Exact reranking can only recover candidates the vector index found",
+      "summary": "Google Cloud’s December 4 ScaNN write-up shows how AlloyDB compresses vectors in the index while retaining full-precision embeddings for exact reranking. Trace a query through dimensionality reduction, quantization, candidate selection, and reranking. Benchmark how compression and candidate count affect memory, recall, and tail latency against a full-precision baseline.",
+      "tags": [
+        "vector-search",
+        "index-design",
+        "quantization",
+        "performance",
+        "postgresql"
+      ],
+      "score": 9,
+      "sources": [
+        "https://cloud.google.com/blog/products/databases/alloydb-scann-index-automatic-vector-compression"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-05T06:19:33.617834Z"
+    },
+    {
+      "id": "zig-transitive-package-conflict-policy",
+      "title": "Who decides when two versions of a dependency can coexist?",
+      "summary": "Zig’s December 4 devlog introduces a build-system policy that flags conflicting versions of the same package and makes the project maintainer resolve them explicitly. Walk through a diamond dependency to show when selecting one version is safe and when namespacing or an exemption preserves necessary differences. Then test the same graph with one version built under two different sets of options.",
+      "tags": [
+        "zig",
+        "build-systems",
+        "dependency-management",
+        "software-design"
+      ],
+      "score": 8,
+      "sources": [
+        "https://ziglang.org/devlog/2026/",
+        "https://ziglang.org/documentation/master/build.html"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-05T06:19:33.617933Z"
+    },
+    {
+      "id": "git-object-format-ci-contract",
+      "title": "Git’s SHA-256 preview exposes the 40-character assumption in CI",
+      "summary": "GitHub opened SHA-256 repositories in public preview on December 3, and Mergify added merge-queue support on December 4. Follow a commit ID from a webhook through a merge queue, status check, and deployment record. Use paired SHA-1 and SHA-256 test repositories to find fixed-width storage, validation, and truncation assumptions, and show where repository object format needs to travel with the ID.",
+      "tags": [
+        "git",
+        "ci-cd",
+        "api-design",
+        "compatibility"
+      ],
+      "score": 8,
+      "sources": [
+        "https://blog.github.com/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview/",
+        "https://docs.mergify.com/changelog/2026-12-04-sha-256-repositories/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-05T06:19:33.618063Z"
+    },
+    {
+      "id": "gke-control-plane-weekly-burst-sizing",
+      "title": "Size the control plane for the burst your node count already forgot",
+      "summary": "Google Cloud’s December 3 GKE write-up describes an eight-day sizing window that keeps the control plane ready for weekly spikes. Use a Monday batch job to explain why control-plane capacity can lag worker demand. Design a burst test that measures time to node readiness and time to useful work separately, then vary pod anti-affinity to see how placement rules change the result.",
+      "tags": [
+        "kubernetes",
+        "autoscaling",
+        "control-plane",
+        "capacity-planning"
+      ],
+      "score": 8,
+      "sources": [
+        "https://cloud.google.com/blog/products/containers-kubernetes/fast-self-service-gke-scaling-to-5000-nodes"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-05T06:19:33.618139Z"
     }
   ]
 }
