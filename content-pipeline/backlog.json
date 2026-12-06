@@ -1703,6 +1703,76 @@
       ],
       "status": "new",
       "createdAt": "2026-12-05T06:19:33.618139Z"
+    },
+    {
+      "id": "redis-snapshot-slot-ownership",
+      "title": "A Redis snapshot can load cleanly into the wrong shard",
+      "summary": "Percona’s December 4 write-up shows how a Redis Cluster node can load a valid snapshot containing keys for slots owned by another node. Client traffic still follows the slot map, so ordinary reads can look healthy while misplaced keys consume memory. Follow one key through startup, request routing, and cleanup, then design a restore check that validates slot ownership alongside file integrity.",
+      "tags": [
+        "redis",
+        "distributed-systems",
+        "database-recovery",
+        "sharding"
+      ],
+      "score": 9,
+      "sources": [
+        "https://www.percona.com/blog/fixing-redis-cluster-shard-importing-the-wrong-rdb/",
+        "https://valkey.io/topics/cluster-spec/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-06T06:26:02.811608Z"
+    },
+    {
+      "id": "managed-airflow-recreate-drill",
+      "title": "A healthy Airflow environment can already be impossible to recreate",
+      "summary": "On December 4, Google Cloud stopped allowing new Managed Airflow Gen 2 environments in five regions while existing environments kept running. Use a clean-room recovery drill to test whether infrastructure definitions, scheduler state, DAG dependencies, and credentials can recreate a working environment on the generation that the region still provisions.",
+      "tags": [
+        "airflow",
+        "disaster-recovery",
+        "infrastructure-as-code",
+        "platform-engineering"
+      ],
+      "score": 8,
+      "sources": [
+        "https://docs.cloud.google.com/composer/docs/release-notes"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-06T06:26:02.811841Z"
+    },
+    {
+      "id": "sandbox-shared-fixtures-writable-forks",
+      "title": "Give parallel sandboxes the same read-only starting point",
+      "summary": "Vercel’s December 4 Drives update lets several sandboxes mount the same named, read-only snapshot and lets an individual sandbox use a writable fork. Use a test suite with a large seeded dataset to compare repeated setup with a shared fixture. Measure startup time and storage growth, and show how pinning the fixture version makes failed runs reproducible.",
+      "tags": [
+        "sandboxes",
+        "storage",
+        "software-testing",
+        "reproducibility"
+      ],
+      "score": 8,
+      "sources": [
+        "https://vercel.com/changelog/vercel-drives-now-supports-named-snapshots"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-06T06:26:02.811946Z"
+    },
+    {
+      "id": "sigil-warm-test-input-verification",
+      "title": "Why an unchanged test run spent 25 seconds checking build inputs",
+      "summary": "Sigil’s December 5 release reports cutting one warm test run from about 25 seconds to under half a second by reusing the previous build’s verification record. Trace which changes invalidate that record, including edits to headers and changes to compiler search paths. Then benchmark no-change runs, test-only edits, and native dependency changes separately.",
+      "tags": [
+        "build-systems",
+        "developer-tools",
+        "software-testing",
+        "performance",
+        "sigil"
+      ],
+      "score": 8,
+      "sources": [
+        "https://usesigil.org/releases/0.25.3/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-06T06:26:02.812079Z"
     }
   ]
 }
