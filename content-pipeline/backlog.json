@@ -1773,6 +1773,78 @@
       ],
       "status": "new",
       "createdAt": "2026-12-06T06:26:02.812079Z"
+    },
+    {
+      "id": "gpu-rng-logical-counter-identity",
+      "title": "Give each GPU random draw an identity that survives a launch change",
+      "summary": "Kshitij Lauria’s write-up, shared on December 6, benchmarks counter-based GPU random number generators against a stateful baseline. Build a simulation that keys Philox draws by particle ID, timestep, and draw purpose. Change the launch geometry to test whether the same draws are reproduced, then measure when avoiding per-thread state traffic pays for the extra arithmetic.",
+      "tags": [
+        "gpu-computing",
+        "random-number-generation",
+        "reproducibility",
+        "performance",
+        "webgpu"
+      ],
+      "score": 9,
+      "sources": [
+        "https://klauria.tech/for-random-numbers-on-the-gpu-encrypt-a-counter/",
+        "https://lobste.rs/s/hsfd0y/for_random_numbers_on_gpu_encrypt_counter"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-07T06:21:42.293312Z"
+    },
+    {
+      "id": "mixed-precision-dtype-kernel-dispatch",
+      "title": "A 16-bit tensor can still take the 32-bit compute path",
+      "summary": "Antonin Carette’s December 6 benchmark found that BF16 sped up a PyTorch matrix multiply on Intel Xe3 and slowed down the same operation on Apple M2 relative to FP32. Use the paired results to design a mixed-precision benchmark that records kernel dispatch, conversion overhead, and end-to-end training time before choosing a dtype for a new backend.",
+      "tags": [
+        "gpu-computing",
+        "mixed-precision",
+        "pytorch",
+        "benchmarking"
+      ],
+      "score": 8,
+      "sources": [
+        "https://carette.xyz/posts/intel_xe3_vs_apple_m2_bf16_gap/",
+        "https://git.carette.xyz/k0pernicus/laptop_gpu_bench"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-07T06:21:42.293556Z"
+    },
+    {
+      "id": "tinygo-inlining-size-budget",
+      "title": "Why TinyGo’s smallest build ignores an inline hint",
+      "summary": "Dave Cheney’s December 7 write-up shows that TinyGo emits LLVM’s minsize attribute at its default optimization level, overriding the inline hint. Follow one memory-mapped register accessor through the LLVM IR and emitted code, then measure flash usage and call overhead under both size-oriented optimization levels.",
+      "tags": [
+        "tinygo",
+        "llvm",
+        "compilers",
+        "embedded-systems"
+      ],
+      "score": 8,
+      "sources": [
+        "https://dave.cheney.net/2026/12/07/avent-of-tinygo-go-inline"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-07T06:21:42.293687Z"
+    },
+    {
+      "id": "colmena-fleet-evaluation-contract",
+      "title": "Test what your fleet deployer evaluates before it touches a host",
+      "summary": "Colmena 0.6.0 removes legacy flake evaluation and requires an explicit colmenaHive output. Use a two-host fleet to compare the resolved host settings and instantiated system derivations before and after the migration. Show how to catch a changed target host or system build at evaluation time, before activation.",
+      "tags": [
+        "nixos",
+        "infrastructure-as-code",
+        "deployment",
+        "configuration-management"
+      ],
+      "score": 7,
+      "sources": [
+        "https://discourse.nixos.org/t/colmena-0-6-0-released/81681",
+        "https://github.com/nix-community/colmena/releases/tag/v0.6.0"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-07T06:21:42.293843Z"
     }
   ]
 }
