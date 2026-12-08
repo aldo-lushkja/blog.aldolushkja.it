@@ -1845,6 +1845,78 @@
       ],
       "status": "new",
       "createdAt": "2026-12-07T06:21:42.293843Z"
+    },
+    {
+      "id": "tokio-cross-thread-allocator-contention",
+      "title": "A Rust service’s parser looked slow because another thread freed its allocations",
+      "summary": "Matthew Pope’s production write-up, shared on Lobsters December 7, traces high serialization latency to allocator contention when one thread builds an object tree and another drops it. Reproduce the handoff with the same payload and worker count, then compare same-thread and cross-thread frees under glibc, jemalloc, and mimalloc. Pair CPU profiles with wall-clock measurements to account for time spent waiting on allocator locks.",
+      "tags": [
+        "rust",
+        "tokio",
+        "memory-allocation",
+        "profiling",
+        "performance"
+      ],
+      "score": 9,
+      "sources": [
+        "https://dial9-rs.github.io/blog/allocator-contention-in-a-tokio-service/",
+        "https://lobste.rs/s/vew2gy/if_you_use_tokio_you_should_override"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-08T06:23:41.537555Z"
+    },
+    {
+      "id": "terraform-downstream-deploy-input-pinning",
+      "title": "An upstream Terraform apply can ship a downstream team’s pending edits",
+      "summary": "Massdriver’s December 7 write-up describes how a successful apply can trigger opted-in dependents across repositories using their current saved parameters. Follow an upstream database change through a diamond of dependent stacks, including one with pending edits. Use the example to work out which configuration revision a triggered deployment should pin and how to resume a partially completed rollout.",
+      "tags": [
+        "terraform",
+        "infrastructure-as-code",
+        "deployment",
+        "platform-engineering"
+      ],
+      "score": 8,
+      "sources": [
+        "https://www.massdriver.cloud/blogs/deploy-dependent-infrastructure-when-upstream-changes"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-08T06:23:41.537707Z"
+    },
+    {
+      "id": "rust-rule-builder-generic-erasure",
+      "title": "Erase Rust generics once the rule builder has checked them",
+      "summary": "Edmond Vong’s write-up, shared on Lobsters December 7, shows how a fluent rule builder can check field types and rule contexts at compile time, then store every accepted rule in a uniform syntax tree. Build the same conditional filter with nested generics and with a flat tree. Compare which invalid expressions fail to compile, which filters can be assembled in a loop, and how much code each design generates.",
+      "tags": [
+        "rust",
+        "type-systems",
+        "api-design",
+        "compilers"
+      ],
+      "score": 8,
+      "sources": [
+        "https://edvong.com/stop-generic-type-explosion/",
+        "https://lobste.rs/s/gx3op0/how_stop_generic_type_explosion_rust"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-08T06:23:41.537814Z"
+    },
+    {
+      "id": "database-http-egress-method-path-policy",
+      "title": "Give a database function access to one HTTP operation",
+      "summary": "Snowflake’s December 8 preview adds outbound rules scoped by destination, HTTP method, and path. Use a function that fetches exchange rates from a host that also exposes administrative endpoints to show what a hostname allowlist grants. Design policy tests for the allowed read, a write to the same path, and a read from a different path.",
+      "tags": [
+        "snowflake",
+        "network-security",
+        "egress-control",
+        "authorization",
+        "api-design"
+      ],
+      "score": 7,
+      "sources": [
+        "https://docs.snowflake.com/en/release-notes/2026/other/2026-12-08-http-rules-preview"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-08T06:23:41.537894Z"
     }
   ]
 }
