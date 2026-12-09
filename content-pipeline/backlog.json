@@ -1917,6 +1917,78 @@
       ],
       "status": "new",
       "createdAt": "2026-12-08T06:23:41.537894Z"
+    },
+    {
+      "id": "honeycomb-ingest-recovery-traffic-gate",
+      "title": "When restarting healthy pods keeps an outage going",
+      "summary": "Honeycomb’s December 7 incident report, discussed on December 8, shows how an ingestion fleet can get stuck when each recovering pod inherits more traffic than it can serve. Walk through the team’s decision to pause ingress, let the fleet become ready, and reopen to clients with buffered telemetry. Use the incident to design a recovery drill that measures ready capacity and tests whether it can absorb the backlog.",
+      "tags": [
+        "distributed-systems",
+        "incident-response",
+        "load-shedding",
+        "observability"
+      ],
+      "score": 9,
+      "sources": [
+        "https://www.honeycomb.io/blog/incident-report-ingestion-outage",
+        "https://lobste.rs/s/trcolx/incident_report_ingestion_outage"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-09T06:24:23.412477Z"
+    },
+    {
+      "id": "ordered-reductions-from-sequential-state",
+      "title": "Parallelize a sequential loop by summarizing what each chunk does to its state",
+      "summary": "Lilje Due’s Futhark write-up, discussed on December 8, derives an associative summary for the maximum contiguous subarray sum from Kadane’s sequential loop. Use an ordered metrics stream to show what each chunk must carry to score a streak that crosses a partition boundary. Then test that regrouping chunks preserves the result, and measure when a single reduction saves enough intermediate memory traffic to justify the extra work per element.",
+      "tags": [
+        "parallel-computing",
+        "algorithms",
+        "futhark",
+        "performance"
+      ],
+      "score": 9,
+      "sources": [
+        "https://liljedue.dk/blog/maximum-subarray-sum/",
+        "https://lobste.rs/s/slm5p9/from_sequential_parallel_maximum"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-09T06:24:23.412734Z"
+    },
+    {
+      "id": "ebs-discard-billing-boundary",
+      "title": "Deleting a file and reclaiming billable EBS blocks are two different events",
+      "summary": "A December 8 analysis of EBS Adaptive Volumes illustrates how a bursty batch job’s storage costs depend on when the filesystem tells the block device which blocks are free. Follow a temporary dataset through creation, deletion, and discard. Compare filesystem usage with EBS’s consumed-byte metric, and keep provisioned IOPS and throughput fixed when comparing costs.",
+      "tags": [
+        "aws",
+        "block-storage",
+        "filesystems",
+        "cost-engineering"
+      ],
+      "score": 8,
+      "sources": [
+        "https://dev.to/aws-heroes/aws-ebs-adaptive-volumes-when-does-it-pay-off-5f7b",
+        "https://aws.amazon.com/ebs/faqs/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-09T06:24:23.412838Z"
+    },
+    {
+      "id": "syslinux-boot-once-packaged-tool-contract",
+      "title": "Test the packaged bootloader’s rollback path across two reboots",
+      "summary": "A Syslinux case study discussed on December 8 shows two installer builds that share a name and help text but differ in whether they can set a one-time boot entry. Follow an embedded update from unprivileged disk-image creation to staging a trial boot on the running device. Test that the exact binaries shipped to production boot the trial image once and return to the known-good default on the following reboot.",
+      "tags": [
+        "embedded-linux",
+        "bootloaders",
+        "release-engineering",
+        "software-testing"
+      ],
+      "score": 8,
+      "sources": [
+        "https://sigma-star.at/blog/2026/12/playing-whack-a-mole-with-syslinux/",
+        "https://lobste.rs/s/rmsuoi/playing_whack_mole_with_syslinux"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-09T06:24:23.412992Z"
     }
   ]
 }
