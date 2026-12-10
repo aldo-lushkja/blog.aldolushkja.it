@@ -1989,6 +1989,95 @@
       ],
       "status": "new",
       "createdAt": "2026-12-09T06:24:23.412992Z"
+    },
+    {
+      "id": "spark-streaming-checkpoint-tail-latency",
+      "title": "Measure streaming p99 across checkpoint boundaries",
+      "summary": "Databricks’ December 9 write-up reports that asynchronous progress tracking cut end-to-end p99 from 849 ms to 61.3 ms on a stateless Spark 4.3 Kafka pipeline. Stateful queries still checkpoint synchronously. Run the same workload with and without keyed state, correlate latency spikes with checkpoint timing, and kill a worker to measure recovery and replay alongside steady-state latency.",
+      "tags": [
+        "spark",
+        "stream-processing",
+        "checkpointing",
+        "tail-latency"
+      ],
+      "score": 9,
+      "sources": [
+        "https://www.databricks.com/blog/spark-now-best-engine-batch-and-real-time-processing"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-10T06:24:55.376965Z"
+    },
+    {
+      "id": "hologram-offline-write-batch-rollback",
+      "title": "What happens when the server rejects an edit the browser already showed?",
+      "summary": "Hologram’s December 9 release applies writes immediately to a browser replica, queues them in IndexedDB when offline, and rolls back an entire action if the server rejects its transaction. Follow an edit across two tabs, a connection drop, and a permission change before reconnect. Test how duplicate delivery and rollback affect both the stored data and the state the user sees.",
+      "tags": [
+        "local-first",
+        "replication",
+        "transactions",
+        "web-architecture",
+        "elixir"
+      ],
+      "score": 9,
+      "sources": [
+        "https://hologram.page/blog/hologram-v0-13"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-10T06:24:55.377361Z"
+    },
+    {
+      "id": "gke-empty-zone-backend-provisioning",
+      "title": "Wire a zone into the load balancer before its first node exists",
+      "summary": "GKE’s December 9 release makes it possible to attach an empty zonal network endpoint group to a load balancer before workloads scale into that zone. Start with a zone at zero nodes and time node creation, endpoint registration, health checks, and the first successful request separately. Compare explicit zone lists with region-wide provisioning to see how quota use grows with each service and port.",
+      "tags": [
+        "kubernetes",
+        "load-balancing",
+        "autoscaling",
+        "cloud-networking"
+      ],
+      "score": 8,
+      "sources": [
+        "https://docs.cloud.google.com/kubernetes-engine/docs/release-notes-new-features",
+        "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/standalone-neg"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-10T06:24:55.377474Z"
+    },
+    {
+      "id": "telemetry-partition-key-query-fanout",
+      "title": "A partition key tuned for one sensor can turn a fleet query into 290,000 reads",
+      "summary": "In ClickHouse’s December 9 Tractian case study, a fleet-wide temperature histogram went from roughly 290,000 ScyllaDB queries and three hours to one ClickHouse query that returned in under three seconds cold. Reproduce the per-sensor lookup and the fleet-wide histogram on the same dataset to show how partitioning and server-side aggregation change the cost of each access pattern.",
+      "tags": [
+        "time-series",
+        "database-design",
+        "partitioning",
+        "clickhouse",
+        "scylladb"
+      ],
+      "score": 8,
+      "sources": [
+        "https://clickhouse.com/blog/tractian-trillion-sensor-readings-clickhouse-cloud"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-10T06:24:55.377599Z"
+    },
+    {
+      "id": "freebsd-oci-image-runtime-contract",
+      "title": "What an OCI image can carry from Linux tooling to a FreeBSD jail",
+      "summary": "Daemonless, discussed on Hacker News this week, distributes native FreeBSD binaries as OCI images and runs them in jails. Follow one image through registry push, platform selection, and startup under Podman with ocijail. Use a two-platform image to test which parts of the delivery pipeline can be shared and which assumptions about binaries, networking, and volumes need host-specific checks.",
+      "tags": [
+        "freebsd",
+        "oci",
+        "container-runtimes",
+        "portability"
+      ],
+      "score": 8,
+      "sources": [
+        "https://daemonless.io/",
+        "https://news.ycombinator.com/item?id=50818260"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-10T06:24:55.377718Z"
     }
   ]
 }
