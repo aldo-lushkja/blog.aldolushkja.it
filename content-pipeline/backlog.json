@@ -2078,6 +2078,92 @@
       ],
       "status": "new",
       "createdAt": "2026-12-10T06:24:55.377718Z"
+    },
+    {
+      "id": "git-pack-streaming-visibility-boundary",
+      "title": "Stream a Git push to disk before making its objects visible",
+      "summary": "Cloudflare’s December 10 Artifacts write-up describes parsing and verifying incoming packfiles in chunks, staging objects in SQLite, and exposing them only after verification. Follow an interrupted push and a concurrent clone to show how the storage design keeps memory use tied to individual objects and prevents readers from seeing an incomplete push.",
+      "tags": [
+        "git",
+        "streaming",
+        "sqlite",
+        "storage-engines"
+      ],
+      "score": 9,
+      "sources": [
+        "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-11T06:17:55.163972Z"
+    },
+    {
+      "id": "workflow-admission-terminal-state",
+      "title": "A workflow that fails to start still needs a terminal state",
+      "summary": "GitHub’s December 9 availability report describes roughly 3.4 million Actions runs left pending and uncancelable after a database outage interrupted run creation. Some blocked pull request merges. Model workflow admission as a state machine, then inject a write failure during creation to test whether users can cancel, retry, or get a definitive failure without manual cleanup.",
+      "tags": [
+        "workflow-engines",
+        "state-machines",
+        "ci-cd",
+        "reliability"
+      ],
+      "score": 9,
+      "sources": [
+        "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-11T06:17:55.164307Z"
+    },
+    {
+      "id": "simd-dispatch-across-x86-baselines",
+      "title": "An x86-64 compatibility level is a poor SIMD dispatch rule",
+      "summary": "Daniel Lemire’s December 9 write-up shows that x86-64-v3 omits carry-less multiplication and that simdjson’s AVX-512 kernel needs VBMI2 beyond the v4 baseline. Use one JSON parser to distinguish the minimum ISA a binary requires from the feature checks that select its fastest kernel. Benchmark whole-process throughput to capture the effect of AVX-512 clock changes on surrounding code.",
+      "tags": [
+        "simd",
+        "x86-64",
+        "systems-programming",
+        "performance"
+      ],
+      "score": 8,
+      "sources": [
+        "https://lemire.me/blog/2026/12/09/the-x86-64-levels-do-not-match-the-hardware/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-11T06:17:55.164404Z"
+    },
+    {
+      "id": "dns-failover-by-client-egress",
+      "title": "Test resolver failover from the networks your clients actually use",
+      "summary": "Cloudflare’s December 10 announcement says 1.1.1.1 will stop answering queries from IP addresses geolocated to Belgium on January 2. Use that planned withdrawal to design a resolver failover drill for offices, VPN users, and services with explicit DNS settings. Simulate an unanswered query and measure which clients switch resolvers, how long they wait, and whether cached answers conceal the failure.",
+      "tags": [
+        "dns",
+        "networking",
+        "failover",
+        "reliability"
+      ],
+      "score": 8,
+      "sources": [
+        "https://blog.cloudflare.com/1111-withdrawal-from-belgium/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-11T06:17:55.164539Z"
+    },
+    {
+      "id": "tokio-mutex-await-scope",
+      "title": "Review the lifetime of a Tokio lock guard before benchmarking the mutex",
+      "summary": "Patrick Diffley’s December 10 write-up compares blocking and asynchronous mutexes in a Rust web server. Start with a handler that keeps a guard across a slow I/O call, then narrow the critical section where the state invariant permits it. Measure executor progress and request tail latency under contention to distinguish worker-thread blocking from requests waiting behind an async lock.",
+      "tags": [
+        "rust",
+        "tokio",
+        "concurrency",
+        "tail-latency"
+      ],
+      "score": 8,
+      "sources": [
+        "https://pdiffley.dev/blog/rust_tokio_vs_std_mutex",
+        "https://docs.rs/tokio/latest/tokio/sync/struct.Mutex.html"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-11T06:17:55.164652Z"
     }
   ]
 }
