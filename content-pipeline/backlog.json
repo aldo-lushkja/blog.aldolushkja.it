@@ -2164,6 +2164,76 @@
       ],
       "status": "new",
       "createdAt": "2026-12-11T06:17:55.164652Z"
+    },
+    {
+      "id": "iam-policy-analysis-shared-specification",
+      "title": "Prove that your IAM policy analyzer agrees with the engine that enforces it",
+      "summary": "Amazon’s December 10 write-up shows how a shared Verus specification connects AWS IAM’s request evaluator to an abstract interpreter that answers wildcard access questions. Follow a question like “Can this role read any object under this prefix?” from the partial request to the concrete decisions it represents. Show how a change to policy semantics can surface as a proof failure before the analyzer and the enforcement engine give customers different answers.",
+      "tags": [
+        "authorization",
+        "formal-verification",
+        "abstract-interpretation",
+        "iam"
+      ],
+      "score": 9,
+      "sources": [
+        "https://www.amazon.science/blog/formally-verifying-authorization-decisions-with-verus"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-12T06:17:12.876173Z"
+    },
+    {
+      "id": "vllm-speculation-tokens-per-forward-pass",
+      "title": "Measure speculative decoding in tokens per forward pass",
+      "summary": "vLLM’s December 10 write-up combines causal verification of the previous draft with bidirectional drafting of the next block in one model pass. Its two-pass mode accepted more tokens per decoding step, while the fused mode accepted more per forward pass. Use the comparison to design a concurrency sweep that measures accepted tokens, time per pass, and time per output token as GPU execution shifts from bandwidth-bound to compute-bound.",
+      "tags": [
+        "llm-inference",
+        "speculative-decoding",
+        "gpu-computing",
+        "performance",
+        "vllm"
+      ],
+      "score": 9,
+      "sources": [
+        "https://vllm.ai/blog/2026-12-10-zaya1.5-8b-diffusion"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-12T06:17:12.876424Z"
+    },
+    {
+      "id": "postgres-primary-lease-shutdown-budget",
+      "title": "Budget Postgres failover around how long the old primary can keep writing",
+      "summary": "CloudNativePG 1.31 changes how an isolated primary shuts down and how replicas time the primary lease before promotion. Reproduce a partition that cuts the primary off from the Kubernetes API while replication connections stay open. Measure when the old primary stops accepting writes, how much WAL reaches the candidate during shutdown, and when the candidate can safely promote.",
+      "tags": [
+        "postgresql",
+        "kubernetes",
+        "failover",
+        "distributed-systems"
+      ],
+      "score": 9,
+      "sources": [
+        "https://cloudnative-pg.io/docs/1.31/release_notes/v1.31/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-12T06:17:12.876523Z"
+    },
+    {
+      "id": "semantic-view-metric-reuse-permissions",
+      "title": "Share a metric definition without widening access to its input tables",
+      "summary": "Snowflake’s December 11 previews let semantic views import shared metric definitions and evaluate underlying table and function privileges as the querying role. Use one revenue definition in finance and support views, then test the query under both roles and repeat it after a grant is revoked. The example makes metric reuse and data access two contracts that teams can test independently.",
+      "tags": [
+        "semantic-layer",
+        "authorization",
+        "analytics-engineering",
+        "snowflake"
+      ],
+      "score": 8,
+      "sources": [
+        "https://docs.snowflake.com/en/release-notes/2026/other/2026-12-11-semantic-views-composability-preview",
+        "https://docs.snowflake.com/en/release-notes/2026/other/2026-12-11-semantic-views-callers-rights-preview"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-12T06:17:12.876615Z"
     }
   ]
 }
