@@ -2234,6 +2234,97 @@
       ],
       "status": "new",
       "createdAt": "2026-12-12T06:17:12.876615Z"
+    },
+    {
+      "id": "deterministic-vm-idle-clock-jumps",
+      "title": "Skip idle time in integration tests without changing what the guest sees",
+      "summary": "Farid Zakaria’s December 11 write-up, shared on Lobsters December 12, shows Rewind completing a NixOS scheduler test in about two wall-clock seconds while the guest experiences 91 seconds. Trace how the VM detects idle time and advances to the next timer. Compare a timer-heavy test with a CPU-heavy one, and show how replay distinguishes time spent sleeping from time spent doing work.",
+      "tags": [
+        "virtualization",
+        "integration-testing",
+        "deterministic-replay",
+        "nixos"
+      ],
+      "score": 9,
+      "sources": [
+        "https://fzakaria.com/2026/12/11/qemu-is-wasting-your-time"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-13T06:24:31.945973Z"
+    },
+    {
+      "id": "aurora-dsql-cdc-stream-replacement",
+      "title": "Treat a CDC destination change as a cutover",
+      "summary": "AWS’s December 11 CloudFormation release makes Aurora DSQL change streams declarative. Changing the Kinesis destination creates a replacement stream before deleting the original, which requires a spare slot under the five-stream quota. Walk through a live cutover and a rollback to show how consumer readiness, checkpoints, and deduplication affect continuity when records can arrive more than once and out of commit order.",
+      "tags": [
+        "change-data-capture",
+        "infrastructure-as-code",
+        "distributed-systems",
+        "aurora-dsql",
+        "kinesis"
+      ],
+      "score": 9,
+      "sources": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-cloudformation-cdc-streams/",
+        "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-dsql-stream.html"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-13T06:24:31.946117Z"
+    },
+    {
+      "id": "allocator-in-place-growth-contract",
+      "title": "Give an allocator’s in-place growth path its own API",
+      "summary": "Jordan Rose’s December 12 write-up shows how a container can try to grow an allocation in place and choose its own fallback if growth fails. Use a sparse hash table to compare copying the old buffer before rehashing with rehashing directly into a fresh allocation. Then examine what a successful in-place resize must guarantee about existing pointers and what the compiler needs to know.",
+      "tags": [
+        "memory-allocation",
+        "systems-programming",
+        "api-design",
+        "performance"
+      ],
+      "score": 8,
+      "sources": [
+        "https://belkadan.com/blog/2026/12/realloc/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-13T06:24:31.946183Z"
+    },
+    {
+      "id": "bigtable-memory-tier-hotspot-failover",
+      "title": "A Bigtable failover can turn hot reads into cold reads",
+      "summary": "Bigtable’s in-memory tier reached general availability December 11. Each cluster independently warms its cache from local storage, and historical cell reads bypass it. Move a point-read workload to a second cluster and measure hit rate, p99 latency, and SSD traffic as the working set warms. Track replication lag separately so a slow read and a stale read are visible as different failure modes.",
+      "tags": [
+        "bigtable",
+        "caching",
+        "failover",
+        "tail-latency",
+        "replication"
+      ],
+      "score": 8,
+      "sources": [
+        "https://docs.cloud.google.com/bigtable/docs/release-notes",
+        "https://docs.cloud.google.com/bigtable/docs/in-memory-overview"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-13T06:24:31.946287Z"
+    },
+    {
+      "id": "prometheus-metadata-default-time-bounds",
+      "title": "A safer default for metric discovery can hide dormant series",
+      "summary": "Prometheus 3.17.0, published December 11, adds an experimental default time range for metadata lookups when callers omit a bound. Test a dashboard’s label picker and a historical metric inventory against the same high-cardinality store. Measure query cost and which series each client misses, then check whether the client surfaces the server warning or sends explicit bounds.",
+      "tags": [
+        "prometheus",
+        "observability",
+        "api-design",
+        "time-series",
+        "performance"
+      ],
+      "score": 8,
+      "sources": [
+        "https://github.com/prometheus/prometheus/releases/tag/v3.17.0",
+        "https://github.com/prometheus/prometheus/pull/20308"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-13T06:24:31.946392Z"
     }
   ]
 }
