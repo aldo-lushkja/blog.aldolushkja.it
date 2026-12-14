@@ -2325,6 +2325,59 @@
       ],
       "status": "new",
       "createdAt": "2026-12-13T06:24:31.946392Z"
+    },
+    {
+      "id": "bcachefs-incremental-parity-buffer-lifetime",
+      "title": "Generate filesystem parity before the whole stripe is in memory",
+      "summary": "Kent Overstreet’s December 13 bcachefs update describes replacing the kernel RAID code with a Rust implementation that computes parity incrementally, reducing the memory pinned by stripes still being assembled. Trace a write through stripe assembly and parity updates, then compare peak pinned memory and write latency under bursty arrivals. Include a degraded-read test to verify that the two approaches preserve the same recovery guarantees.",
+      "tags": [
+        "filesystems",
+        "erasure-coding",
+        "storage-engines",
+        "rust"
+      ],
+      "score": 9,
+      "sources": [
+        "https://www.patreon.com/bcachefs/posts/and-now-we-are-178028089"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-14T06:24:30.532981Z"
+    },
+    {
+      "id": "bittorrent-canonical-packing-swarm-identity",
+      "title": "Identical model files can end up in different BitTorrent swarms",
+      "summary": "A packing spec shared December 13 shows how two BitTorrent tools can assign different infohashes to the same model directory by choosing different file orders, piece sizes, or padding. Pack one model revision with two implementations, trace the first byte difference in the hashed metadata, and use a shared test vector to check whether their v1 and v2 magnet links converge.",
+      "tags": [
+        "bittorrent",
+        "content-addressing",
+        "artifact-distribution",
+        "protocol-design"
+      ],
+      "score": 8,
+      "sources": [
+        "https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md",
+        "https://news.ycombinator.com/item?id=50876782"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-14T06:24:30.533220Z"
+    },
+    {
+      "id": "go-concurrent-map-iteration-guarantees",
+      "title": "What does it cost to visit each key at most once in a concurrent map?",
+      "summary": "A benchmark shared December 13 compares Go’s hash-trie-backed sync.Map with xsync’s bucketed map. Parallel scans expose a tradeoff hidden by point lookups. Strict xsync iteration takes bucket locks, while its relaxed iterator can revisit a key that is deleted and reinserted mid-scan. Benchmark concurrent scans and mutations separately, then use an inventory scan and an eviction pass to show when a duplicate visit affects correctness.",
+      "tags": [
+        "golang",
+        "concurrency",
+        "data-structures",
+        "benchmarking"
+      ],
+      "score": 8,
+      "sources": [
+        "https://puzpuzpuz.dev/is-xsync-map-still-worth-it-after-go-s-sync-map-rewrite",
+        "https://github.com/puzpuzpuz/xsync/blob/main/SYNC_MAP_COMPARISON.md"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-14T06:24:30.533323Z"
     }
   ]
 }
