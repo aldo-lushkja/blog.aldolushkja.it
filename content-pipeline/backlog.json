@@ -2378,6 +2378,62 @@
       ],
       "status": "new",
       "createdAt": "2026-12-14T06:24:30.533323Z"
+    },
+    {
+      "id": "background-log-quadratic-write-amplification",
+      "title": "How a 25 MB task log generated 287 GB of writes",
+      "summary": "A December 13 reproduction of an Antigravity CLI bug confirms that background commands repeatedly rewrite their accumulated output. At a constant output rate, cumulative writes grow quadratically with runtime. Reproduce the behavior using Linux process I/O counters, distinguish log rewrites from SQLite WAL traffic, and compare append-only logging with periodic snapshots under the same workload.",
+      "tags": [
+        "linux",
+        "performance",
+        "write-amplification",
+        "observability",
+        "systems-programming"
+      ],
+      "score": 9,
+      "sources": [
+        "https://github.com/google-antigravity/antigravity-cli/issues/1641",
+        "https://news.ycombinator.com/item?id=50888073"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-15T06:21:25.801724Z"
+    },
+    {
+      "id": "elastic-database-working-set-cost-floor",
+      "title": "Your database working set sets the floor on autoscaling savings",
+      "summary": "Percona’s December 14 analysis finds that Atlas Infinite can undercut a peak-sized EC2 replica set during short bursts, while steady workloads cost 60–90% more at list prices in its examples. Build a break-even model that accounts for peak duration, minimum viable memory, and idle compute charges. Then test whether the cheaper baseline can keep the working set warm enough to meet latency targets.",
+      "tags": [
+        "databases",
+        "mongodb",
+        "autoscaling",
+        "capacity-planning",
+        "cost-engineering"
+      ],
+      "score": 8,
+      "sources": [
+        "https://www.percona.com/blog/atlas-infinite-what-it-really-costs/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-15T06:21:25.802042Z"
+    },
+    {
+      "id": "spf-provider-offboarding-authorization",
+      "title": "Moving hosting providers can leave the old one authorized to send your email",
+      "summary": "A case discussed on Hacker News on December 14 describes a phishing email that passed SPF because an organization retained its former hosting provider’s DNS include. Trace how SPF delegates authorization to shared infrastructure, where provider-side domain verification matters, and how DMARC alignment changes the outcome. Turn the example into a migration checklist that verifies both new delivery and old-provider revocation.",
+      "tags": [
+        "dns",
+        "email-security",
+        "spf",
+        "dmarc",
+        "infrastructure-as-code"
+      ],
+      "score": 7,
+      "sources": [
+        "https://darrelherbst.com/post/be-sure-to-clean-up-your-spf-records-when-moving-hosts/",
+        "https://news.ycombinator.com/item?id=50883376"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-15T06:21:25.802183Z"
     }
   ]
 }
