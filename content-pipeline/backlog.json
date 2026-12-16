@@ -2434,6 +2434,61 @@
       ],
       "status": "new",
       "createdAt": "2026-12-15T06:21:25.802183Z"
+    },
+    {
+      "id": "go-reflection-dead-code-elimination",
+      "title": "How an HTML template helped two SDKs add 75 MB to a Go binary",
+      "summary": "Joseph Liu’s December 15 investigation traces binary growth to two interactions with Go’s linker. Dynamic method lookup in html/template limits dead-code elimination, while generated SDK initialization functions register types that would otherwise be unreachable. Build a minimal dependency matrix and inspect the resulting binaries to show how unrelated packages change each other’s footprint and where SDK authors can make unused features cheaper.",
+      "tags": [
+        "golang",
+        "compilers",
+        "dependency-management",
+        "binary-size",
+        "performance"
+      ],
+      "score": 9,
+      "sources": [
+        "https://jo3-l.dev/posts/chonky-sdk/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-16T06:25:04.491629Z"
+    },
+    {
+      "id": "freebsd-online-disk-growth-reconciliation",
+      "title": "A larger cloud disk doesn’t automatically give your application more space",
+      "summary": "FreeBSD 15.2, shared December 15, introduces automatic runtime expansion of the final partition and its UFS filesystem or ZFS pool. Follow a virtual disk resize through device notification, partition growth, and filesystem expansion. Interrupt the sequence between stages to examine which operations can safely resume and how infrastructure automation should verify usable capacity inside the guest.",
+      "tags": [
+        "freebsd",
+        "cloud-infrastructure",
+        "filesystems",
+        "storage",
+        "automation"
+      ],
+      "score": 8,
+      "sources": [
+        "https://www.freebsd.org/releases/15.2R/relnotes/",
+        "https://lobste.rs/s/1djqez/freebsd_15_2"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-16T06:25:04.493034Z"
+    },
+    {
+      "id": "interpreter-bytecode-fusion-rasterization",
+      "title": "When does a hot loop deserve its own bytecode instruction?",
+      "summary": "A December 15 write-up on the Plush interpreter describes adding a fused shift-and-mask instruction to accelerate software rasterization. The same instruction also improved a SHA-256 benchmark. Use both workloads to measure the benefit of fewer interpreter dispatches, then compare that gain with eliminating redundant pixel work through front-to-back traversal and span buffers. The broader question is when a workload-specific optimization earns a permanent place in a virtual machine.",
+      "tags": [
+        "interpreters",
+        "virtual-machines",
+        "performance",
+        "bytecode",
+        "systems-programming"
+      ],
+      "score": 8,
+      "sources": [
+        "https://pointersgonewild.com/2026-12-15-fast-software-rendered-3d-graphics-in-an-interpreted-language/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-16T06:25:04.493167Z"
     }
   ]
 }
