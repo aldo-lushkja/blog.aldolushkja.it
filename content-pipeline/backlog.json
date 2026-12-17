@@ -2489,6 +2489,79 @@
       ],
       "status": "new",
       "createdAt": "2026-12-16T06:25:04.493167Z"
+    },
+    {
+      "id": "kubernetes-eviction-responder-fallback",
+      "title": "A Kubernetes eviction handler can buy time, but it can’t guarantee a clean handoff",
+      "summary": "Kubernetes 1.38’s December 16 release introduces an alpha EvictionRequest API that lets prioritized responders prepare a Pod for termination. If responders stop making progress, eviction falls back to the existing mechanism, respecting PodDisruptionBudgets. Walk through draining a stateful worker, interrupt its checkpoint halfway through, and show why recovery must remain correct even when graceful shutdown never finishes.",
+      "tags": [
+        "kubernetes",
+        "distributed-systems",
+        "graceful-shutdown",
+        "reliability"
+      ],
+      "score": 9,
+      "sources": [
+        "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-17T06:20:45.415230Z"
+    },
+    {
+      "id": "unix-loader-libc-ownership-boundary",
+      "title": "Why does replacing the Unix dynamic linker require replacing libc?",
+      "summary": "A December 15 paper by Rui Ueyama and Takahiro Shinagawa demonstrates a loader that works with reorganized versions of glibc, musl, and FreeBSD libc while preserving their existing ABIs. Trace thread-local storage initialization to explain where the historical coupling lives, then examine how a small public interface makes independent loader development practical.",
+      "tags": [
+        "operating-systems",
+        "dynamic-linking",
+        "libc",
+        "software-architecture",
+        "systems-programming"
+      ],
+      "score": 9,
+      "sources": [
+        "https://arxiv.org/abs/2612.23815",
+        "https://lobste.rs/s/r92lhn/decoupling_unix_dynamic_linker_from_c"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-17T06:20:45.415605Z"
+    },
+    {
+      "id": "post-quantum-jwt-header-budget",
+      "title": "A post-quantum JWT can exhaust your cookie budget before you add the claims",
+      "summary": "Frank Denis’s analysis, discussed on Lobsters December 16, points out that even the smallest ML-DSA signature occupies 3,227 base64 characters. Build a realistic authentication token and trace it through browser cookies, reverse proxies, and application servers. Compare self-contained tokens with opaque session identifiers to quantify the bandwidth and infrastructure costs of keeping authentication stateless.",
+      "tags": [
+        "authentication",
+        "jwt",
+        "post-quantum",
+        "http",
+        "api-design"
+      ],
+      "score": 8,
+      "sources": [
+        "https://00f.net/2026/12/09/post-quantum-jwt/",
+        "https://lobste.rs/s/wu8xpu/post_quantum_jwt_http_headers"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-17T06:20:45.415701Z"
+    },
+    {
+      "id": "kubernetes-pod-resource-sharing-resize",
+      "title": "Give the application and its sidecar one CPU budget",
+      "summary": "Kubernetes 1.38 makes Pod-level resources and their in-place resizing stable. Use an application with a bursty proxy sidecar to compare fixed per-container allocations against a shared Pod budget. Measure CPU throttling, request latency, and unused capacity as demand shifts between containers, then test how runtime support affects live resizing.",
+      "tags": [
+        "kubernetes",
+        "resource-management",
+        "capacity-planning",
+        "performance",
+        "container-runtimes"
+      ],
+      "score": 8,
+      "sources": [
+        "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-17T06:20:45.415762Z"
     }
   ]
 }
