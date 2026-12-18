@@ -2562,6 +2562,80 @@
       ],
       "status": "new",
       "createdAt": "2026-12-17T06:20:45.415762Z"
+    },
+    {
+      "id": "pgbouncer-null-password-authentication-state",
+      "title": "A missing password is an authentication state, not a string",
+      "summary": "PgBouncer 1.26.2, discussed on Hacker News December 17, fixes an authentication bypass caused by converting a NULL password into a valid credential. The defect even undermined an earlier security fix. Trace how expired, absent, empty, and revoked credentials travel through a connection pooler, then design a typed representation and regression suite that preserve those distinctions across authentication methods and configuration reloads.",
+      "tags": [
+        "postgresql",
+        "pgbouncer",
+        "authentication",
+        "security",
+        "software-design"
+      ],
+      "score": 9,
+      "sources": [
+        "https://www.pgbouncer.org/changelog.html",
+        "https://news.ycombinator.com/item?id=50928992"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-18T06:20:02.549063Z"
+    },
+    {
+      "id": "postgres-work-mem-concurrent-operations",
+      "title": "Eliminating every Postgres disk spill can exhaust the server’s memory",
+      "summary": "Microsoft’s December 17 PostgreSQL engineering write-up highlights how work_mem applies to individual query operations. Build a workload with several sorts, hash joins, and concurrent sessions, then measure peak memory and temporary-file traffic as concurrency rises. Show when accepting a spill or increasing memory for one transaction produces better system-wide throughput than raising the global setting.",
+      "tags": [
+        "postgresql",
+        "memory-management",
+        "query-engines",
+        "performance",
+        "capacity-planning"
+      ],
+      "score": 8,
+      "sources": [
+        "https://techcommunity.microsoft.com/blog/adforpostgresql/practical-lessons-from-building-testing-tuning-debugging-and-operating-postgresq/4576382"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-18T06:20:02.549402Z"
+    },
+    {
+      "id": "haskell-typechecker-derivation-tree-debugging",
+      "title": "Make a failed type check explain how it reached the wrong conclusion",
+      "summary": "HTC, an experimental Haskell typechecker shared on Lobsters December 17, records derivation trees even when typechecking fails. Follow a failed function application through variable instantiation and constraint checking, then examine how retaining intermediate decisions improves diagnostics and makes new type-system rules easier to debug. The design generalizes to other rule engines whose final error hides the decisions that produced it.",
+      "tags": [
+        "haskell",
+        "type-systems",
+        "compilers",
+        "debugging",
+        "software-design"
+      ],
+      "score": 8,
+      "sources": [
+        "https://artingh.com/posts/introducing-htc/index.html",
+        "https://lobste.rs/s/epyska/introducing_htc_haskell_typechecker"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-18T06:20:02.549590Z"
+    },
+    {
+      "id": "offpunk-prefetch-cache-storage-accounting",
+      "title": "What five years of offline browsing teaches about measuring cache efficiency",
+      "summary": "Offpunk’s December 17 retrospective reports a 97 GB cache accumulated over five years of offline browsing. The browser prefetches links one level deep and overwrites previously fetched resources, so retained bytes reveal little about total transfer volume or useful work. Instrument a comparable cache to measure downloaded bytes, unique retained content, and resources actually opened, then compare prefetch policies against offline availability.",
+      "tags": [
+        "caching",
+        "prefetching",
+        "storage",
+        "performance",
+        "offline-first"
+      ],
+      "score": 7,
+      "sources": [
+        "https://ploum.net/2026-12-17-5years-offpunk.html"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-18T06:20:02.614768Z"
     }
   ]
 }
