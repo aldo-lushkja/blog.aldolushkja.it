@@ -2636,6 +2636,98 @@
       ],
       "status": "new",
       "createdAt": "2026-12-18T06:20:02.614768Z"
+    },
+    {
+      "id": "discord-feature-aware-load-shedding",
+      "title": "A downstream service needs to know which user feature it’s sacrificing",
+      "summary": "Discord’s December 17 engineering write-up describes classifying more than 1,700 endpoints and 700 background tasks by feature importance, propagating that context across service boundaries, and maintaining separate circuit breaker states per tier. Reproduce an overloaded dependency shared by chat and typing indicators to show why endpoint-level rate limits struggle to preserve critical user journeys. Examine how missing priority metadata and retries can undermine the design.",
+      "tags": [
+        "distributed-systems",
+        "load-shedding",
+        "reliability",
+        "circuit-breakers",
+        "microservices"
+      ],
+      "score": 9,
+      "sources": [
+        "https://discord.com/blog/how-discord-sheds-the-right-traffic-when-things-go-wrong",
+        "https://lobste.rs/s/fqd4br/shed_load_how_discord_sheds_right_traffic"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-19T06:23:19.488901Z"
+    },
+    {
+      "id": "verified-parser-grammar-specification-gaps",
+      "title": "A formally verified parser can faithfully implement the wrong grammar",
+      "summary": "Modestas Valauskas’s December 19 investigation identifies three surprising syntax restrictions in Anthropic’s verified Rattle parser. One rejects a character literal in an annotated match arm while accepting an integer in the same position. Trace the discrepancy through the executable grammar and its correctness proof, then show how metamorphic tests can expose unintended language rules that implementation-equivalence proofs leave untouched.",
+      "tags": [
+        "formal-verification",
+        "compilers",
+        "parsing",
+        "software-testing",
+        "language-design"
+      ],
+      "score": 9,
+      "sources": [
+        "https://modulovalue.com/blog/bugs-in-a-verified-parser/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-19T06:23:19.489155Z"
+    },
+    {
+      "id": "zen6-independent-pointer-chains-memory-parallelism",
+      "title": "How many independent cache misses can one CPU core keep in flight?",
+      "summary": "Daniel Lemire’s December 18 benchmark measures 109 ns memory latency and 29.5 GiB/s peak single-core bandwidth on AMD Zen 6c using independent pointer-chasing lanes. Reproduce the experiment with a randomized 1 GiB working set, then apply the technique to batched index lookups. Measure when interleaving independent requests hides memory latency and where additional concurrency stops improving throughput.",
+      "tags": [
+        "performance",
+        "cpu-architecture",
+        "memory-level-parallelism",
+        "benchmarking",
+        "systems-programming"
+      ],
+      "score": 9,
+      "sources": [
+        "https://lemire.me/blog/2026/12/18/with-zen-6-amd-remains-the-memory-level-parallelism-champion/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-19T06:23:19.489255Z"
+    },
+    {
+      "id": "terminal-control-sequences-machine-identity",
+      "title": "Your shell prompt has a metadata channel your terminal may never display",
+      "summary": "John Goerzen’s December 17 investigation, shared on Lobsters December 18, used a vintage terminal to expose systemd’s OSC 3008 shell integration and the machine information it emits. Follow those control sequences through an SSH session, terminal emulator, and session recording to examine which identifiers cross trust boundaries. Build a byte-level capture test for auditing what interactive shells actually transmit.",
+      "tags": [
+        "linux",
+        "systemd",
+        "terminal-protocols",
+        "privacy",
+        "infrastructure-security"
+      ],
+      "score": 8,
+      "sources": [
+        "https://changelog.complete.org/archives/45354-using-a-terminal-built-in-1983-showed-me-systemd-is-hooking-into-bash-to-silently-reveal-machine-information",
+        "https://lobste.rs/s/xqvw36/using_terminal_built_1983_showed_me"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-19T06:23:19.489358Z"
+    },
+    {
+      "id": "screen-reader-code-structure-sonification",
+      "title": "What indentation sounds like when you program with a screen reader",
+      "summary": "Quin’s December 18 account of programming while blind describes using NVDA to convey indentation through pitch while speaking each line, alongside selective punctuation announcements. Use a nested function and a representative code review to explore how editors can communicate structure through simultaneous audio cues. Examine which refactoring and diagnostic interfaces preserve that information for developers navigating code without a visual layout.",
+      "tags": [
+        "accessibility",
+        "developer-tools",
+        "software-design",
+        "code-review",
+        "editor-design"
+      ],
+      "score": 7,
+      "sources": [
+        "https://quin.fyi/posts/what-code-looks-like.html"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-19T06:23:19.489485Z"
     }
   ]
 }
