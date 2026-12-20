@@ -2728,6 +2728,42 @@
       ],
       "status": "new",
       "createdAt": "2026-12-19T06:23:19.489485Z"
+    },
+    {
+      "id": "ruby-jit-counters-copy-on-write",
+      "title": "A JIT counter was costing Shopify hundreds of megabytes per Ruby worker",
+      "summary": "Shopify’s December 19 write-up reveals that Ruby kept incrementing execution counters even after its JIT stopped compiling. Those writes undermined copy-on-write sharing across forked workers. Reproduce the effect with a prefork server, measure private dirty pages as workers warm up, and examine why seemingly harmless runtime bookkeeping deserves a memory budget of its own.",
+      "tags": [
+        "ruby",
+        "memory-management",
+        "copy-on-write",
+        "jit",
+        "performance"
+      ],
+      "score": 9,
+      "sources": [
+        "https://railsatscale.com/2026-12-19-ruby-4-1-is-the-most-memory-efficient-version-of-ruby/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-20T06:18:36.943817Z"
+    },
+    {
+      "id": "amd-venice-numa-io-die-locality",
+      "title": "One CPU socket can hide two very different memory paths",
+      "summary": "Chips and Cheese’s December 20 analysis of AMD Venice measures a 17–18 ns memory latency penalty when striping memory across its two I/O dies. Exposing two NUMA nodes improved average floating-point performance by 14% on the EPYC 9996. Build a benchmark that varies thread affinity, first-touch allocation, and memory interleaving to show when a single NUMA domain leaves performance on the table.",
+      "tags": [
+        "numa",
+        "cpu-architecture",
+        "memory-locality",
+        "performance",
+        "capacity-planning"
+      ],
+      "score": 9,
+      "sources": [
+        "https://chipsandcheese.com/p/amds-venice-soc-navigating-the-data"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-20T06:18:36.943940Z"
     }
   ]
 }
