@@ -2764,6 +2764,59 @@
       ],
       "status": "new",
       "createdAt": "2026-12-20T06:18:36.943940Z"
+    },
+    {
+      "id": "compiler-explorer-credential-rotation-reinfection",
+      "title": "Rotating credentials while the attacker still has a way back in",
+      "summary": "Compiler Explorer’s December 19 postmortem describes attackers returning during credential rotation and subsequently obtaining fresh credentials through its Conan infrastructure. Use the incident to examine the ordering constraints of breach recovery. Map credential dependencies, isolate compromised execution environments, establish a clean administrative environment, and verify that replacement secrets cannot reach machines still under attacker control.",
+      "tags": [
+        "incident-response",
+        "infrastructure-security",
+        "credential-management",
+        "disaster-recovery"
+      ],
+      "score": 9,
+      "sources": [
+        "https://www.patreon.com/mattgodbolt/posts/postmortem-on-12-178783593"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-21T06:26:09.951097Z"
+    },
+    {
+      "id": "typescript-content-mapper-runtime-parity",
+      "title": "TypeScript can now type-check your SQL files, but who checks the runtime loader?",
+      "summary": "Colin McDonnell’s December 20 write-up explains how TypeScript 7.1 Content Mappers turn external files into virtual TypeScript modules while leaving runtime execution to separate loaders. Follow a SQL import through schema inspection, inferred types, editor diagnostics, and bundling. Build conformance tests that catch disagreements between the compile-time mapper and production loader, particularly around nullable columns and result cardinality.",
+      "tags": [
+        "typescript",
+        "compilers",
+        "developer-tools",
+        "sql",
+        "correctness"
+      ],
+      "score": 9,
+      "sources": [
+        "https://colinhacks.com/essays/typescript-content-mappers"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-21T06:26:09.951270Z"
+    },
+    {
+      "id": "c-struct-annotations-wire-schema-evolution",
+      "title": "When your C header becomes your network protocol specification",
+      "summary": "A December 20 multiplayer game development write-up uses C attributes, Tree-sitter, and Jinja2 to generate serialization code directly from annotated structures. Examine what happens when an in-memory representation doubles as a wire schema. Introduce a field rename, an optional field, and a variable-length array, then test compatibility between independently deployed client and server versions to establish where explicit protocol metadata becomes necessary.",
+      "tags": [
+        "systems-programming",
+        "serialization",
+        "protocol-design",
+        "code-generation",
+        "backward-compatibility"
+      ],
+      "score": 8,
+      "sources": [
+        "https://linkdd.github.io/blog/posts/2026-12-20-we-have-protobuf-at-home/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-21T06:26:09.951360Z"
     }
   ]
 }
