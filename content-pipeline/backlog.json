@@ -2817,6 +2817,62 @@
       ],
       "status": "new",
       "createdAt": "2026-12-21T06:26:09.951360Z"
+    },
+    {
+      "id": "postgres-autovacuum-dead-tuple-throughput",
+      "title": "Three billion dead tuples are a capacity-planning problem",
+      "summary": "A December 21 analysis revisits tiket.com’s migration from PostgreSQL to ScyllaDB after write delays reached four hours. The workload generated dead tuples faster than autovacuum could reclaim them. Build a benchmark that measures tuple creation and reclamation rates independently, then test per-partition vacuum settings and partition expiration. Establish what evidence would justify replacing the database after exhausting those options.",
+      "tags": [
+        "postgresql",
+        "autovacuum",
+        "mvcc",
+        "capacity-planning",
+        "database-performance"
+      ],
+      "score": 9,
+      "sources": [
+        "https://stormatics.tech/blogs/why-tiket-did-not-need-to-replace-postgres"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-22T06:24:51.770134Z"
+    },
+    {
+      "id": "tcp-multiplexer-receive-memory-fairness",
+      "title": "Who gets the last megabyte of a TCP multiplexer’s receive buffer?",
+      "summary": "MetalBear’s rammux design, shared on Lobsters December 21, distributes spare receive memory one frame at a time through a queue of competing streams. Its benchmarks expose a tradeoff between fairness and how quickly a new stream reaches useful throughput. Reproduce the experiment with a stalled reader, a bulk transfer, and a latency-sensitive newcomer under a fixed memory budget.",
+      "tags": [
+        "networking",
+        "tcp",
+        "flow-control",
+        "resource-management",
+        "rust"
+      ],
+      "score": 9,
+      "sources": [
+        "https://metalbear.com/blog/rammux/",
+        "https://lobste.rs/s/b5710m/rammux_why_we_wrote_our_own_tcp"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-22T06:24:51.770413Z"
+    },
+    {
+      "id": "sql-predicate-simplification-generated-queries",
+      "title": "Why PostgreSQL can scan an entire table to prove that x > 5 AND x < 3 is impossible",
+      "summary": "A cross-database benchmark shared on Lobsters December 21 shows that several engines miss elementary contradictions in WHERE clauses, and even capable optimizers struggle when predicates are combined. Use a dynamic query builder to generate redundant and contradictory filters, inspect execution plans across PostgreSQL, DuckDB, and MySQL, and establish when application-side simplification earns its complexity. Include nullable columns to test whether rewrites preserve SQL semantics.",
+      "tags": [
+        "databases",
+        "query-optimization",
+        "sql",
+        "postgresql",
+        "query-engines"
+      ],
+      "score": 9,
+      "sources": [
+        "https://theconsensus.dev/p/2026/12/13/databases-dont-simplify-where-filters.html?focus=1",
+        "https://lobste.rs/s/fi3g6k/how_well_does_your_favorite_database"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-22T06:24:51.770543Z"
     }
   ]
 }
