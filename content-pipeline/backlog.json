@@ -2873,6 +2873,60 @@
       ],
       "status": "new",
       "createdAt": "2026-12-22T06:24:51.770543Z"
+    },
+    {
+      "id": "futhark-array-shape-overflow-invariants",
+      "title": "How a one-element array became an 85-undecillion-element array",
+      "summary": "Futhark’s December 22 write-up shows how integer overflow in array dimensions undermines assumptions that compiler optimizations depend on. Its solution requires the product of all nonzero dimensions to fit in a signed 64-bit integer. Trace the original failure, explain why empty dimensions complicate validation, and examine how checking only operations that can grow arrays keeps runtime overhead low.",
+      "tags": [
+        "compilers",
+        "integer-overflow",
+        "type-systems",
+        "correctness",
+        "futhark"
+      ],
+      "score": 9,
+      "sources": [
+        "https://futhark-lang.org/blog/2026-12-22-unflatten-and-overflow.html"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-23T06:16:40.795922Z"
+    },
+    {
+      "id": "ocapn-stateless-federated-relays",
+      "title": "What happens when a federated network leaves message storage to its endpoints?",
+      "summary": "Spritely Goblins 0.19.0, released December 22, introduces federated, end-to-end encrypted OCapN relays that retain no user data. Follow a message between peers using different relay operators, then disconnect one endpoint and replace a relay. Examine how removing server-side persistence simplifies provider migration while shifting responsibility for offline delivery, retries, and durable state to applications.",
+      "tags": [
+        "distributed-systems",
+        "federation",
+        "peer-to-peer",
+        "protocol-design",
+        "messaging"
+      ],
+      "score": 8,
+      "sources": [
+        "https://spritely.institute/news/spritely-goblins-v0-19-0-end-to-end-encrypted-relays.html"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-23T06:16:40.796132Z"
+    },
+    {
+      "id": "iso-week-date-arithmetic-cache-locality",
+      "title": "When arithmetic beats a 400-year calendar lookup table",
+      "summary": "Ben Joffe’s December 23 analysis derives faster ISO week-date calculations from Gregorian calendar periodicity. Compare arithmetic and table-based implementations under both repeated microbenchmarks and realistic workloads with competing cache traffic. Verify every date across a complete 400-year cycle, paying particular attention to December and January dates whose ISO week-year differs from their calendar year.",
+      "tags": [
+        "algorithms",
+        "performance",
+        "benchmarking",
+        "date-time",
+        "cache-locality"
+      ],
+      "score": 8,
+      "sources": [
+        "https://www.benjoffe.com/fast-iso-week-date"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-23T06:16:40.796232Z"
     }
   ]
 }
