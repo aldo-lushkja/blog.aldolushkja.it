@@ -2927,6 +2927,60 @@
       ],
       "status": "new",
       "createdAt": "2026-12-23T06:16:40.796232Z"
+    },
+    {
+      "id": "radicle-signed-actions-history-binding",
+      "title": "A signed action can still be wrong for the history it lands in",
+      "summary": "Radicle 1.11.0, released December 23, fixes a replay problem that allowed previously signed changes to close reopened issues. New actions carry a second signature covering their position in history. Trace an issue through closure, reopening, and synchronization between peers to explain why replicated systems need to authenticate an operation’s context as well as its author. Examine how Radicle handles historical actions from older clients during the transition.",
+      "tags": [
+        "distributed-systems",
+        "event-sourcing",
+        "peer-to-peer",
+        "data-integrity",
+        "protocol-design"
+      ],
+      "score": 9,
+      "sources": [
+        "https://radicle.dev/2026/12/23/radicle-1.11.0"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-24T06:20:19.277577Z"
+    },
+    {
+      "id": "zen3-predictive-store-forwarding-instruction-selection",
+      "title": "How adding an instruction made a Zen 3 loop four times faster",
+      "summary": "A December 23 investigation shows that splitting a combined load and sign extension into two instructions reduced a dependent loop from eight cycles per iteration to two on AMD Zen 3. Reproduce the result with hardware counters and delayed address calculations to explain predictive store forwarding. Then examine why applying the same optimization to SQLite and zlib changed average runtime by less than 1%, and what that means for compiler instruction selection.",
+      "tags": [
+        "cpu-architecture",
+        "performance",
+        "compilers",
+        "microbenchmarking",
+        "x86-64"
+      ],
+      "score": 9,
+      "sources": [
+        "https://hexrat.cc/pages/blog/2026_12_23"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-24T06:20:19.277731Z"
+    },
+    {
+      "id": "rust-gpu-portability-work-distribution",
+      "title": "What had to change before safe Rust could beat optimized CUDA",
+      "summary": "VectorWare’s December 23 benchmarks report a Rust sequence-alignment implementation outperforming CUDASW++ by 4–18% across five NVIDIA GPU models. The unchanged CPU implementation initially ran slower on the GPU. Trace the improvements from portable SIMD and restructuring the search to keep threads occupied, then design a benchmark that separates compiler capabilities, algorithmic changes, and end-to-end transfer costs. The central question is how much hardware knowledge a portable programming model can actually eliminate.",
+      "tags": [
+        "gpu-computing",
+        "rust",
+        "cuda",
+        "parallel-computing",
+        "benchmarking"
+      ],
+      "score": 9,
+      "sources": [
+        "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-24T06:20:19.277843Z"
     }
   ]
 }
