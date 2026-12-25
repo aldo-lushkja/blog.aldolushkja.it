@@ -2981,6 +2981,96 @@
       ],
       "status": "new",
       "createdAt": "2026-12-24T06:20:19.277843Z"
+    },
+    {
+      "id": "matrix-metadata-private-room-federation",
+      "title": "What does a federated chat server actually need to know about a room?",
+      "summary": "Matrix’s December 24 experimental architecture explores hiding room metadata from homeservers while preserving federation. Its Cyclotron test environment makes network traffic, room history, and encryption epochs observable across simulated partitions. Follow a membership change through a partition and reunion to examine how much coordination can move to clients, which metadata remains visible, and what the design costs in recovery complexity.",
+      "tags": [
+        "distributed-systems",
+        "federation",
+        "metadata-privacy",
+        "matrix",
+        "protocol-design"
+      ],
+      "score": 9,
+      "sources": [
+        "https://matrix.org/blog/2026/12/24/metadata-private-matrix/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-25T06:18:02.401723Z"
+    },
+    {
+      "id": "futhark-nonuniform-nested-parallelism",
+      "title": "Why a GPU compiler spent a decade learning to handle arrays of different lengths",
+      "summary": "Futhark’s December 24 release identifies nonuniform nested parallelism as the final architectural obstacle to version 1.0. A simple map that constructs a differently sized array for every input previously defeated the GPU backend. Trace how a compiler can represent irregular intermediate arrays and distribute their work across GPU threads, then benchmark balanced and heavily skewed inputs to expose the costs of that generality.",
+      "tags": [
+        "gpu-computing",
+        "compilers",
+        "parallel-computing",
+        "futhark",
+        "algorithms"
+      ],
+      "score": 9,
+      "sources": [
+        "https://futhark-lang.org/blog/2026-12-24-futhark-1.0-released.html"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-25T06:18:02.401867Z"
+    },
+    {
+      "id": "rust-syncview-exclusive-field-access",
+      "title": "Share a Rust struct across threads without putting its private state behind a mutex",
+      "summary": "Rust 1.101’s December 24 release introduces SyncView, which allows a struct containing a non-Sync field to expose a thread-safe shared interface while reserving access to that field for exclusive borrows. Build an inbox whose metadata can be inspected concurrently but whose messages have a single consumer. Compare the resulting API with a mutex-backed implementation and examine which concurrency guarantees the type system can enforce without runtime synchronization.",
+      "tags": [
+        "rust",
+        "concurrency",
+        "type-systems",
+        "api-design",
+        "systems-programming"
+      ],
+      "score": 8,
+      "sources": [
+        "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-25T06:18:02.401987Z"
+    },
+    {
+      "id": "zig-float-formatting-precision-contract",
+      "title": "Printing 123.1 to 50 decimal places exposes a surprising formatting contract",
+      "summary": "Zig’s December 24 floating-point rewrite reports roughly twice the formatting throughput while correcting high-precision output that previously padded a short decimal representation with zeros. Use the same binary float to distinguish shortest round-trip formatting from correctly rounded fixed-precision output. Build a regression suite around difficult rounding cases and compare the new implementation’s speed and binary footprint across floating-point widths.",
+      "tags": [
+        "zig",
+        "floating-point",
+        "numerical-computing",
+        "correctness",
+        "performance"
+      ],
+      "score": 8,
+      "sources": [
+        "https://ziglang.org/devlog/2026/?2026-12-24="
+      ],
+      "status": "new",
+      "createdAt": "2026-12-25T06:18:02.402296Z"
+    },
+    {
+      "id": "anacron-upstream-patch-review-data-flow",
+      "title": "The anacron backdoor hid executable intent inside an error message",
+      "summary": "A December 24 oss-security disclosure describes a backdoor introduced into upstream anacron through a purported file-integrity feature. An apparently ordinary diagnostic string supplied data to the malicious execution path. Use the incident to examine why reviewers should trace where constants and diagnostic data flow, independently validate the requirements behind security-sensitive patches, and establish which downstream builds actually contain a compromised change.",
+      "tags": [
+        "supply-chain",
+        "code-review",
+        "linux",
+        "application-security",
+        "release-engineering"
+      ],
+      "score": 8,
+      "sources": [
+        "https://www.openwall.com/lists/oss-security/2026/12/24/12"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-25T06:18:02.402533Z"
     }
   ]
 }
