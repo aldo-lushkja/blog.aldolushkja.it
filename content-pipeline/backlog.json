@@ -3071,6 +3071,64 @@
       ],
       "status": "new",
       "createdAt": "2026-12-25T06:18:02.402533Z"
+    },
+    {
+      "id": "freenet-state-delta-convergence",
+      "title": "A distributed application needs a merge rule before it needs a network",
+      "summary": "Freenet 1.0, released December 25, makes application contracts responsible for merging independently updated replicas. Build a collaborative document whose updates arrive out of order, then test associativity, commutativity, and idempotence under simulated partitions. Examine how compact state summaries and delta synchronization reduce bandwidth, and why supporting deletion makes convergence considerably harder.",
+      "tags": [
+        "distributed-systems",
+        "crdt",
+        "peer-to-peer",
+        "eventual-consistency",
+        "protocol-design"
+      ],
+      "score": 9,
+      "sources": [
+        "https://freenet.org/about/news/freenet-1-0/",
+        "https://freenet.org/build/manual/components/contracts/",
+        "https://news.ycombinator.com/item?id=51052051"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-26T06:18:27.234460Z"
+    },
+    {
+      "id": "ruby-ractor-local-garbage-collection",
+      "title": "When can one garbage collector stop a worker without stopping the others?",
+      "summary": "Ruby 4.1’s December 25 release introduces per-Ractor garbage collection, allowing independent heaps to be collected concurrently. Run an allocation-heavy worker alongside a latency-sensitive one and measure pause times as the proportion of shared objects increases. Trace which ownership constraints make local collection safe and which conditions still require global coordination.",
+      "tags": [
+        "ruby",
+        "garbage-collection",
+        "concurrency",
+        "runtime-design",
+        "tail-latency"
+      ],
+      "score": 9,
+      "sources": [
+        "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/",
+        "https://www.ruby-lang.org/en/news/2026/12/08/ruby-4-1-0-preview2-released/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-26T06:18:27.235228Z"
+    },
+    {
+      "id": "yjit-compilation-budget-request-latency",
+      "title": "Give your JIT a compilation budget before it spends your request latency",
+      "summary": "Ruby 4.1 introduces a cumulative compilation-time limit that lets applications pause and resume YJIT compilation. Compare unrestricted warmup with per-request and periodic compilation budgets during a rolling deployment. Measure cold-start p99, time to steady-state throughput, and total CPU consumption to determine when spreading compilation across requests improves service reliability.",
+      "tags": [
+        "jit",
+        "ruby",
+        "performance",
+        "tail-latency",
+        "runtime-design"
+      ],
+      "score": 8,
+      "sources": [
+        "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/",
+        "https://bugs.ruby-lang.org/issues/22236"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-26T06:18:27.235350Z"
     }
   ]
 }
