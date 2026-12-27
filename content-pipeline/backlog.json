@@ -3129,6 +3129,80 @@
       ],
       "status": "new",
       "createdAt": "2026-12-26T06:18:27.235350Z"
+    },
+    {
+      "id": "bazel-rust-java-shared-memory-migration",
+      "title": "Bazel’s incremental Rust port starts with deciding who owns a path string",
+      "summary": "Project Skymetal, discussed on Hacker News December 26, proposes moving Bazel’s foundational types into shared off-heap memory that Java and Rust can read directly. Trace a PathFragment through allocation, lookup, and reclamation to examine how a shared representation avoids repeated serialization while introducing lifetime and layout obligations. Benchmark boundary crossings to determine which components need to migrate together.",
+      "tags": [
+        "rust",
+        "java",
+        "ffi",
+        "memory-management",
+        "software-architecture"
+      ],
+      "score": 9,
+      "sources": [
+        "https://github.com/bazelbuild/bazel/issues/32824",
+        "https://news.ycombinator.com/item?id=51052680"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-27T06:19:54.167144Z"
+    },
+    {
+      "id": "bart-routing-table-memory-lookup-tradeoff",
+      "title": "How much memory should a routing table spend to save a lookup?",
+      "summary": "BART’s implementation guide, shared on Lobsters December 26, reports roughly 19–29 bytes per IPv4 prefix. Walk through a longest-prefix match using overlapping routes, then compare the compact trie with a dense array implementation. Measure lookup latency, memory consumption, and update costs under realistic routing tables to establish when spending more memory actually improves throughput.",
+      "tags": [
+        "networking",
+        "data-structures",
+        "routing",
+        "golang",
+        "performance"
+      ],
+      "score": 9,
+      "sources": [
+        "https://gaissmai.github.io/bart/",
+        "https://lobste.rs/s/b4uvul/how_bart_works"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-27T06:19:54.167430Z"
+    },
+    {
+      "id": "glibc-cbrt-monotonicity-ordering",
+      "title": "A correctly sorted list can become unsorted after taking cube roots",
+      "summary": "Nick Black’s December 26 investigation demonstrates that glibc’s cube-root implementation can reverse the ordering of closely spaced floating-point inputs. Reproduce the discrepancy with adjacent representable values, then examine why small numerical errors can violate assumptions behind sorting, binary search, and threshold comparisons. Build property tests that check monotonicity independently of numerical accuracy.",
+      "tags": [
+        "floating-point",
+        "numerical-computing",
+        "correctness",
+        "glibc",
+        "property-based-testing"
+      ],
+      "score": 8,
+      "sources": [
+        "https://nick-black.com/dankwiki/index.php/Glibc_cbrt_is_not_monotonic"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-27T06:19:54.167572Z"
+    },
+    {
+      "id": "static-git-http-repository-publication",
+      "title": "How far can a static web server take a public Git repository?",
+      "summary": "Alex Chan’s December 26 write-up combines a generated repository browser with Git’s dumb HTTP transport, allowing Caddy to serve cloneable repositories without a Git-specific backend. Follow a clone through reference discovery and object retrieval, then test how repacking, concurrent publication, and HTTP caching affect readers. Establish which guarantees a static publishing pipeline must provide before it can replace a conventional Git server.",
+      "tags": [
+        "git",
+        "http",
+        "self-hosting",
+        "software-architecture",
+        "static-site-generation"
+      ],
+      "score": 8,
+      "sources": [
+        "https://alexwlchan.net/2026/static-git/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-27T06:19:54.167735Z"
     }
   ]
 }
