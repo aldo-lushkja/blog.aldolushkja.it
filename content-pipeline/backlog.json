@@ -3203,6 +3203,82 @@
       ],
       "status": "new",
       "createdAt": "2026-12-27T06:19:54.167735Z"
+    },
+    {
+      "id": "dav1d-worker-wakeup-contention",
+      "title": "A thread pool got 40% faster by waking fewer threads",
+      "summary": "dav1d 1.6.0 replaces a scheduler that woke another worker whenever a task was claimed with one that wakes workers when work is available. At 64 threads, the team reports 20 times fewer context switches and roughly 40% faster decoding on a 1080p clip. Reproduce the scheduling pattern with a dependency-driven workload and measure unnecessary wakeups, lock contention, and throughput as worker count increases.",
+      "tags": [
+        "concurrency",
+        "thread-pools",
+        "scheduling",
+        "performance",
+        "systems-programming"
+      ],
+      "score": 9,
+      "sources": [
+        "https://jbkempf.com/blog/2026/dav1d-1.6.0/",
+        "https://news.ycombinator.com/item?id=51071146"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-28T06:16:59.756395Z"
+    },
+    {
+      "id": "apple-m5-distant-false-sharing",
+      "title": "When cache-line padding leaves 32 KiB of unexplained contention",
+      "summary": "A December 27 experiment on Apple's M5 Pro found that adding random reads from a shared region slowed otherwise independent atomic operations by up to 4x. Performance recovered when the regions were separated by 32 KiB. Reproduce the benchmark across processor architectures, varying alignment, thread placement, and access patterns to investigate the still-unexplained interaction and establish what cache-line padding actually guarantees.",
+      "tags": [
+        "cpu-architecture",
+        "false-sharing",
+        "concurrency",
+        "benchmarking",
+        "memory-locality"
+      ],
+      "score": 9,
+      "sources": [
+        "https://orlp.net/blog/spooky-false-sharing/",
+        "https://lobste.rs/s/nqpiju/spooky_false_sharing_at_distance"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-28T06:16:59.756671Z"
+    },
+    {
+      "id": "kvm-arm-guest-feature-contract",
+      "title": "What happens when a virtual CPU advertises hardware features it cannot deliver?",
+      "summary": "Asahi Linux's latest progress report describes Apple Silicon advertising interrupt and performance-monitoring capabilities that behave differently from Arm's specifications. Extending existing kernel workarounds enables hardware-accelerated virtualization on M3 machines. Trace a guest's feature discovery through KVM and examine how hypervisors should validate advertised capabilities, handle hardware errata, and test compatibility across processor generations.",
+      "tags": [
+        "virtualization",
+        "kvm",
+        "arm64",
+        "linux",
+        "hardware-compatibility"
+      ],
+      "score": 9,
+      "sources": [
+        "https://asahilinux.org/2026/12/progress-report-7-4/",
+        "https://news.ycombinator.com/item?id=51072336"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-28T06:16:59.756815Z"
+    },
+    {
+      "id": "audio-clock-edge-driver-timing",
+      "title": "A driver bug survived at 48 kHz and broke speaker protection at 96 kHz",
+      "summary": "Asahi Linux's December progress report traces corrupted speaker-safety telemetry on two M1 MacBook models to a driver that configured transmission and reception on the same clock edge. Lower sample rates had concealed the defect. Walk through the I²S timing relationship and design a hardware regression matrix that exercises clock polarity, sample rates, and feedback channels independently of audible playback quality.",
+      "tags": [
+        "embedded-systems",
+        "linux",
+        "device-drivers",
+        "hardware-testing",
+        "debugging"
+      ],
+      "score": 8,
+      "sources": [
+        "https://asahilinux.org/2026/12/progress-report-7-4/",
+        "https://news.ycombinator.com/item?id=51072336"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-28T06:16:59.756933Z"
     }
   ]
 }
