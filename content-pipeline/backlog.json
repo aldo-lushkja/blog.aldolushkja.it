@@ -3279,6 +3279,79 @@
       ],
       "status": "new",
       "createdAt": "2026-12-28T06:16:59.756933Z"
+    },
+    {
+      "id": "reflex-distributed-systems-ghost-log",
+      "title": "How do you prove a batched distributed system still implements its sequential specification?",
+      "summary": "ReFlex, shared on Lobsters December 28, uses a verification-only log to capture interleaved state changes and messages, then proves those effects can be regrouped into a legal execution of the specification. Walk through a pipelined database write to show how batching and asynchronous I/O complicate refinement proofs, and how engineers can preserve optimization freedom while maintaining correctness guarantees.",
+      "tags": [
+        "distributed-systems",
+        "formal-verification",
+        "rust",
+        "state-machines",
+        "correctness"
+      ],
+      "score": 9,
+      "sources": [
+        "https://arxiv.org/abs/2612.17672",
+        "https://lobste.rs/s/046wo4/reflex_verifying_real_world_distributed"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-29T06:24:29.698256Z"
+    },
+    {
+      "id": "merkle-certificate-signer-durable-state",
+      "title": "Why a certificate authority should persist its next log position before requesting a signature",
+      "summary": "Magnolia’s December 28 architecture write-up puts a stateful service between the certificate authority and its hardware security module. The service accepts only consistent tree extensions and persists the new tree head before requesting a signature. Examine crash recovery at each step and explain how this ordering helps keep certificate issuance publicly auditable even if the authority itself is compromised.",
+      "tags": [
+        "distributed-systems",
+        "certificate-transparency",
+        "durability",
+        "security-architecture",
+        "merkle-trees"
+      ],
+      "score": 9,
+      "sources": [
+        "https://blog.magnolia-ca.eu/signer/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-29T06:24:29.698364Z"
+    },
+    {
+      "id": "device-tree-platform-boot-contract",
+      "title": "An unlocked bootloader still leaves you maintaining a kernel for every phone",
+      "summary": "A December 28 analysis contrasts mobile hardware’s dependence on vendor-specific kernels and device descriptions with the standardized boot and discovery interfaces available on PCs. Follow a kernel upgrade across both platforms to identify which hardware assumptions live in firmware, drivers, and board-specific configuration. Examine whether a stable kernel ABI can deliver the same long-term portability as a standardized hardware platform.",
+      "tags": [
+        "linux",
+        "operating-systems",
+        "device-tree",
+        "firmware",
+        "hardware-compatibility"
+      ],
+      "score": 8,
+      "sources": [
+        "https://sporks.space/2026/12/28/why-you-cant-just-run-a-newer-os-on-your-phone-or-device-trees-considered-harmful/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-29T06:24:29.698457Z"
+    },
+    {
+      "id": "openssh-forwarded-agent-operation-scope",
+      "title": "Forwarding an SSH agent should grant signing access without granting key management",
+      "summary": "OpenSSH 10.7, released December 28, restricts forwarded clients from adding FIDO keys or removing PKCS#11 providers by default. Use a developer workstation and a jump host to examine how agent forwarding delegates multiple operations through one socket. Build a compatibility test that distinguishes ordinary authentication from administrative operations and identifies workflows that genuinely require broader permissions.",
+      "tags": [
+        "openssh",
+        "authentication",
+        "least-privilege",
+        "infrastructure-security",
+        "protocol-design"
+      ],
+      "score": 8,
+      "sources": [
+        "https://www.openssh.org/releasenotes.html"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-29T06:24:29.698570Z"
     }
   ]
 }
