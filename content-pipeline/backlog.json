@@ -3352,6 +3352,78 @@
       ],
       "status": "new",
       "createdAt": "2026-12-29T06:24:29.698570Z"
+    },
+    {
+      "id": "postgres-clientwrite-cancellation-boundary",
+      "title": "Why PostgreSQL can keep running a query long after statement_timeout expires",
+      "summary": "Stormatics’ December 28 investigation demonstrates that a PostgreSQL backend blocked in ClientWrite can survive statement_timeout, transaction_timeout, and explicit cancellation. Interrupting a partially transmitted row would corrupt the wire protocol. Reproduce the failure with a client that stops reading, then design an end-to-end timeout policy that accounts for socket backpressure, connection termination, and resource reclamation.",
+      "tags": [
+        "postgresql",
+        "networking",
+        "backpressure",
+        "reliability",
+        "protocol-design"
+      ],
+      "score": 9,
+      "sources": [
+        "https://stormatics.tech/blogs/postgresql-clientwrite-statement-timeout"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-30T06:18:22.898133Z"
+    },
+    {
+      "id": "postgres-replication-conflict-observability",
+      "title": "The replication conflicts most likely to stop PostgreSQL are missing from its new conflict table",
+      "summary": "A December 29 walkthrough of PostgreSQL 20’s logical replication conflict logging exposes an important transactional limitation. Resolved conflicts reach the new table, while errors that abort the apply transaction appear exclusively in server logs. Reproduce both outcomes and design monitoring that correlates transaction IDs, WAL positions, and worker status without mistaking an empty conflict table for healthy replication.",
+      "tags": [
+        "postgresql",
+        "logical-replication",
+        "observability",
+        "transactions",
+        "distributed-systems"
+      ],
+      "score": 9,
+      "sources": [
+        "https://www.depesz.com/2026/12/29/waiting-for-postgresql-20-allow-logical-replication-conflicts-to-be-logged-to-a-table/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-30T06:18:22.898278Z"
+    },
+    {
+      "id": "linux-open-file-description-seals",
+      "title": "Passing a file descriptor gives away more control than most Unix applications intend",
+      "summary": "LWN’s December 28 analysis examines proposed Linux seals that restrict reopening, flag changes, and other operations on open file descriptions. Follow a privileged supervisor handing a log descriptor to a worker, then compare duplicating the descriptor with opening the file independently. Show why shared kernel state complicates least-privilege delegation and which restrictions would also affect the original owner.",
+      "tags": [
+        "linux",
+        "operating-systems",
+        "file-descriptors",
+        "least-privilege",
+        "systems-programming"
+      ],
+      "score": 9,
+      "sources": [
+        "https://lwn.net/SubscriberLink/1114754/fc455c25ce466a37/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-30T06:18:22.898362Z"
+    },
+    {
+      "id": "interactive-shell-runtime-type-narrowing",
+      "title": "A statically typed shell can learn from commands that already ran",
+      "summary": "EYG’s December 29 design write-up explores an unusual advantage of interactive execution. Once a command returns, the shell can narrow its result type to the variant that actually occurred. Follow a parsing operation and a deployment command through successive prompts, then examine what happens when that successful session becomes a reusable script whose inputs and outcomes are unknown.",
+      "tags": [
+        "type-systems",
+        "shells",
+        "programming-languages",
+        "developer-tools",
+        "software-design"
+      ],
+      "score": 8,
+      "sources": [
+        "https://crowdhailer.me/2026-12-29/statically-typed-shell/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-30T06:18:22.898435Z"
     }
   ]
 }
