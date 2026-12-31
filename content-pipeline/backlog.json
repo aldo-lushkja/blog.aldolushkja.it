@@ -3424,6 +3424,79 @@
       ],
       "status": "new",
       "createdAt": "2026-12-30T06:18:22.898435Z"
+    },
+    {
+      "id": "postgres-backup-deduplication-write-locality",
+      "title": "A million updates can cost 5 GB or 97 GB of backup storage",
+      "summary": "Klio’s December 30 PostgreSQL benchmark shows that spreading a million updates across a 300 GB database increased incremental backup time from 43 to 382 seconds. With roughly 4 MB deduplication chunks, changing one database page forces the entire chunk to be stored again. Reproduce the experiment across different update distributions and chunk sizes to show why write locality belongs in backup capacity planning.",
+      "tags": [
+        "postgresql",
+        "backups",
+        "deduplication",
+        "storage",
+        "performance"
+      ],
+      "score": 9,
+      "sources": [
+        "https://www.gabrielebartolini.it/articles/2026/12/klio-in-numbers-backing-up-a-3-tb-postgresql-database-on-kubernetes/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-31T06:20:15.160220Z"
+    },
+    {
+      "id": "gpucc-parallel-compilation-performance-tradeoffs",
+      "title": "Compiling Linux in half a second changes what a compiler benchmark should measure",
+      "summary": "The experimental gpucc compiler, covered December 30, reports compiling 1.46 million lines of Linux kernel C code in 0.56 seconds on an RTX 3090. Its GPU pipeline includes preprocessing, parsing, register allocation, and object generation, but the headline comparison uses a warm daemon against GCC with optimization enabled. Examine how compilation stages become parallel workloads, then benchmark cold starts, incremental edits, linking, and generated-code performance to establish where GPU compilation actually improves developer feedback time.",
+      "tags": [
+        "compilers",
+        "gpu-computing",
+        "build-systems",
+        "benchmarking",
+        "systems-programming"
+      ],
+      "score": 9,
+      "sources": [
+        "https://github.com/kklemon/gpucc",
+        "https://www.techspot.com/news/115169-experimental-gpu-compiler-builds-linux-kernel-half-second.html"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-31T06:20:15.160492Z"
+    },
+    {
+      "id": "gleam-semver-publish-api-verification",
+      "title": "How much of semantic versioning can a compiler enforce?",
+      "summary": "Gleam 1.20, released December 30, compares public APIs at publication time, warns about inappropriate version bumps, and disallows publishing version-zero packages. Build a compatibility matrix covering added enum variants, changed function signatures, dropped runtime targets, and behavioral changes that preserve types. Use it to distinguish compatibility guarantees a package manager can verify from those that still require consumer tests and maintainer judgment.",
+      "tags": [
+        "gleam",
+        "semantic-versioning",
+        "api-design",
+        "dependency-management",
+        "release-engineering"
+      ],
+      "score": 8,
+      "sources": [
+        "https://gleam.run/news/banning-zerover-and-verifying-semver/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-31T06:20:15.160598Z"
+    },
+    {
+      "id": "clojars-artifact-source-provenance-audit",
+      "title": "Can you trace a production dependency back to the exact source that built it?",
+      "summary": "A December 30 audit found licensing or provenance gaps in 32 of the 100 most downloaded Clojars projects. Use the findings to build a dependency audit that independently checks declared licenses, repository URLs, release tags, and the correspondence between published artifacts and source revisions. Examine which discrepancies should block a release and which deserve investigation without treating incomplete metadata as evidence of compromise.",
+      "tags": [
+        "supply-chain",
+        "dependency-management",
+        "clojure",
+        "software-provenance",
+        "release-engineering"
+      ],
+      "score": 8,
+      "sources": [
+        "https://tomekw.com/clojure-licensing-gaps/"
+      ],
+      "status": "new",
+      "createdAt": "2026-12-31T06:20:15.160665Z"
     }
   ]
 }
