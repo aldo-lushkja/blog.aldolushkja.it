@@ -3497,6 +3497,81 @@
       ],
       "status": "new",
       "createdAt": "2026-12-31T06:20:15.160665Z"
+    },
+    {
+      "id": "anchorsort-stable-in-place-merge",
+      "title": "How Anchorsort keeps a stable sort in place without hunting for unique keys",
+      "summary": "Orson Peters’s December 31 write-up presents a stable, in-place O(n log n) sorting algorithm that uses block anchors and recursive merging. Walk through a duplicate-heavy input to explain how the algorithm preserves ordering, then benchmark comparisons, element moves, and auxiliary memory against a conventional buffered merge sort. The interesting question is when eliminating scratch space justifies the extra data movement.",
+      "tags": [
+        "algorithms",
+        "sorting",
+        "data-structures",
+        "performance",
+        "memory-management"
+      ],
+      "score": 9,
+      "sources": [
+        "https://orlp.net/blog/anchorsort/"
+      ],
+      "status": "new",
+      "createdAt": "2027-01-01T06:23:07.460783Z"
+    },
+    {
+      "id": "proof-checker-tactics-trust-boundary",
+      "title": "Why a proof assistant can afford to have buggy tactics",
+      "summary": "Max Bernstein’s tiny OCaml proof checker, shared on Lobsters December 31, builds a proof system from the simply typed lambda calculus. Follow a proof of implication transitivity from interactive tactics to a checkable expression, then deliberately introduce a faulty tactic. Examine how separating proof construction from independent checking keeps the trusted implementation small and makes sophisticated automation safer to extend.",
+      "tags": [
+        "formal-verification",
+        "type-systems",
+        "ocaml",
+        "software-architecture",
+        "proof-assistants"
+      ],
+      "score": 8,
+      "sources": [
+        "https://bernsteinbear.com/blog/tiny-proof/",
+        "https://lobste.rs/s/yapdmp/building_tiny_proof_checker"
+      ],
+      "status": "new",
+      "createdAt": "2027-01-01T06:23:07.462066Z"
+    },
+    {
+      "id": "http-cookie-producer-consumer-asymmetry",
+      "title": "Why an HTTP cookie parser has to accept more than your server should emit",
+      "summary": "Daniel Stenberg’s January 1 review of RFC 10025 highlights the separate rules for cookie producers and consumers, alongside unresolved interoperability concerns around whitespace. Build a differential test suite for browsers, curl, and server frameworks covering case sensitivity, malformed names, cookie prefixes, and expiration limits. Show how using one validation rule for both directions can break compatibility or create inconsistent session handling.",
+      "tags": [
+        "http",
+        "cookies",
+        "protocol-design",
+        "interoperability",
+        "web-security"
+      ],
+      "score": 8,
+      "sources": [
+        "https://daniel.haxx.se/blog/2027/01/01/cookies-refreshed-rfc-10025/",
+        "https://www.rfc-editor.org/rfc/rfc10025.html"
+      ],
+      "status": "new",
+      "createdAt": "2027-01-01T06:23:07.462220Z"
+    },
+    {
+      "id": "tinygo-bare-metal-runtime-conformance",
+      "title": "What does a Go runtime need to boot from an 800 KB floppy?",
+      "summary": "Dave Cheney’s Macintosh Plus demonstrations, shared January 1, run TinyGo programs without Mac OS and exercise goroutines, garbage collection, timers, maps, and panic recovery. Use the bootable self-test to design a runtime conformance suite for bare-metal targets, then examine how progressively introducing Macintosh ROM services changes the boundary between language runtime, firmware, and operating system.",
+      "tags": [
+        "tinygo",
+        "embedded-systems",
+        "runtime-design",
+        "bare-metal",
+        "software-testing"
+      ],
+      "score": 7,
+      "sources": [
+        "https://dave.cheney.net/tinygo-m68k/",
+        "https://news.ycombinator.com/item?id=51124141"
+      ],
+      "status": "new",
+      "createdAt": "2027-01-01T06:23:07.462368Z"
     }
   ]
 }
