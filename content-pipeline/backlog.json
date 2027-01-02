@@ -3572,6 +3572,63 @@
       ],
       "status": "new",
       "createdAt": "2027-01-01T06:23:07.462368Z"
+    },
+    {
+      "id": "postgres-automatic-savepoint-write-loss",
+      "title": "How rolling back one failed PostgreSQL statement can erase earlier successful writes",
+      "summary": "The January 1 announcement for pg_statement_rollback 1.7 documents silent data loss when automatic savepoints interact with planner errors, application-defined savepoints, and functions that perform writes inside SELECT statements. Reproduce these cases and trace the transaction state through each rollback. Use the results to design regression tests that verify which writes survive, particularly when emulating another database’s transaction semantics.",
+      "tags": [
+        "postgresql",
+        "transactions",
+        "savepoints",
+        "database-internals",
+        "correctness"
+      ],
+      "score": 9,
+      "sources": [
+        "https://www.postgresql.org/about/news/pg_statement_rollback-v17-has-been-released-3509/"
+      ],
+      "status": "new",
+      "createdAt": "2027-01-02T06:21:04.006132Z"
+    },
+    {
+      "id": "espix-process-isolation-without-mmu",
+      "title": "What does a Unix process guarantee without an MMU?",
+      "summary": "Espix, shared on Hacker News January 1, runs a Unix-like environment on two ESP32 variants with fundamentally different memory architectures. The S3 shares memory between programs, while the S31 provides separate address spaces and supports fork and mmap. Run the same multiprocess workload on both targets to examine which Unix abstractions survive without hardware memory protection and where application isolation becomes a hardware requirement.",
+      "tags": [
+        "operating-systems",
+        "embedded-systems",
+        "memory-management",
+        "process-isolation",
+        "esp32"
+      ],
+      "score": 9,
+      "sources": [
+        "https://github.com/RoanBrand/espix",
+        "https://news.ycombinator.com/item?id=51128948"
+      ],
+      "status": "new",
+      "createdAt": "2027-01-02T06:21:04.006508Z"
+    },
+    {
+      "id": "localhost-subdomains-development-origin-isolation",
+      "title": "Different localhost ports give you separate origins but shared cookies",
+      "summary": "Michal Charemza’s January 1 write-up highlights automatic localhost subdomain resolution. Use a local authentication service and two applications to demonstrate how port-based development environments obscure cookie collisions, origin boundaries, and browser security behavior. Compare localhost subdomains across browsers, command-line clients, and container environments to establish which production assumptions a local setup can reliably reproduce.",
+      "tags": [
+        "web-architecture",
+        "dns",
+        "developer-tools",
+        "authentication",
+        "browser-security"
+      ],
+      "score": 8,
+      "sources": [
+        "https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/",
+        "https://news.ycombinator.com/item?id=51146184",
+        "https://www.rfc-editor.org/info/rfc6761/"
+      ],
+      "status": "new",
+      "createdAt": "2027-01-02T06:21:04.006656Z"
     }
   ]
 }
